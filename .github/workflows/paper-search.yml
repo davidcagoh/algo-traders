@@ -48,7 +48,7 @@ jobs:
           sandbox: workspace-write
           safety-strategy: drop-sudo
           prompt: |
-            Read quant-research-agent/paper-search-trigger.md completely and
+            Read projects/quant-research-agent/paper-search-trigger.md completely and
             execute Steps 1 through 7. This is an unattended scheduled run.
             Advance every enabled search thread independently, including
             zero-result logging, and apply the bounded keyword-refinement

@@ -12,7 +12,7 @@ Shared primary material that crosses project boundaries.
 - [`ai-methods/`](ai-methods/) contains reusable agent and machine-learning
   methods referenced by project documentation.
 
-The [`../quant-research-agent/`](../quant-research-agent/) automates discovery
+The [`../projects/quant-research-agent/`](../projects/quant-research-agent/) automates discovery
 and maintenance but does not own source material. Durable synthesis belongs in
 [`../docs/`](../docs/) after review.
 

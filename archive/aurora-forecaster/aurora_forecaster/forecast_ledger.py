@@ -1,6 +1,6 @@
 """Append-only forecast ledger.
 
-Modeled on `evaluation-framework/evaluation/ledger.py`'s `TrialRecord`
+Modeled on `packages/evaluation-framework/evaluation/ledger.py`'s `TrialRecord`
 (append-only JSONL, frozen dataclass, `to_json_line`/`from_dict`), but scoped
 to what a forecast actually has at generation time: no `sharpe` or
 `returns_artifact` fields, since nothing has been realized yet. Once

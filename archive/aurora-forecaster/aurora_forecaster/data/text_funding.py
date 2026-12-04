@@ -1,6 +1,6 @@
 """Hyperliquid BTC perp funding rate, fetched as a single nearest-before
 value per walk-forward origin (not the full history a backtest would want --
-see `freqtrade-experiment/hmm-slope-experiment/research/scripts/
+see `projects/freqtrade-experiment/hmm-slope-experiment/research/scripts/
 download_hyperliquid.py::fetch_funding_history` for that use case).
 
 `fundingHistory` takes a flat payload, NOT the `req` wrapper `candleSnapshot`

@@ -3,15 +3,15 @@ name: evaluation-framework CI
 on:
   push:
     paths:
-      - "evaluation-framework/**"
+      - "packages/evaluation-framework/**"
       - ".github/workflows/evaluation-framework-ci.yml"
   pull_request:
     paths:
-      - "evaluation-framework/**"
+      - "packages/evaluation-framework/**"
 
 defaults:
   run:
-    working-directory: evaluation-framework
+    working-directory: packages/evaluation-framework
 
 jobs:
   test:

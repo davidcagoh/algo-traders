@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algo-research-strategies"
+version = "0.1.0"
+description = "Reference target-weight strategies for the shared backtesting suite"
+requires-python = ">=3.11"
+dependencies = [
+    "algo-backtesting-suite",
+    "pandas>=2.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["research_strategies*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

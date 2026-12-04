@@ -1,6 +1,6 @@
 # Aurora Forecaster
 
-Forecasting-archetype experiment, separate from `freqtrade-experiment/`
+Forecasting-archetype experiment, separate from `projects/freqtrade-experiment/`
 because it isn't a Freqtrade strategy: [DecisionIntelligence/Aurora](https://huggingface.co/DecisionIntelligence/Aurora)
 ([arXiv:2509.22295](https://arxiv.org/abs/2509.22295)) is a pretrained
 multimodal (time series + text + image) generative forecasting foundation

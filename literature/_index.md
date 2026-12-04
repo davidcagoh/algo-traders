@@ -33,7 +33,7 @@ collections. Directory conventions belong in [`README.md`](README.md).
   threads, budgets, exclusions, and adaptive-keyword policy.
 - [`search-log.md`](search-log.md) records exact queries, screening outcomes,
   access failures, and keyword proposals for every run.
-- [`../quant-research-agent/paper-search-trigger.md`](../quant-research-agent/paper-search-trigger.md)
+- [`../projects/quant-research-agent/paper-search-trigger.md`](../projects/quant-research-agent/paper-search-trigger.md)
   defines unattended operating rules. New interpretive notes remain drafts
   until reviewed; durable synthesis is promoted separately to `docs/`.
 

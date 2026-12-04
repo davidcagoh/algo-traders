@@ -44,4 +44,4 @@ the owning experiment. Route operational failures to Beads.
 ## Evidence
 
 - [Historical forward-accumulation findings](../../archive/wiki-history/learnings-archive.md)
-- [Mean-variance paper project](../../freqtrade-experiment/mean-variance-paper/)
+- [Mean-variance paper project](../../projects/freqtrade-experiment/mean-variance-paper/)

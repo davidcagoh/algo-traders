@@ -41,17 +41,25 @@ data/clickhouse/
 backtest-artifacts/
 
 # Execution secrets and runtime artefacts
-freqtrade-experiment/hmm-slope-experiment/execution/ops/.env
-freqtrade-experiment/hmm-slope-experiment/execution/config.private.json
-freqtrade-experiment/hmm-slope-experiment/execution/.env.infra
-freqtrade-experiment/hmm-slope-experiment/execution/dryrun/*.log
-freqtrade-experiment/hmm-slope-experiment/execution/logs/
-freqtrade-experiment/hmm-slope-experiment/execution/user_data/logs/
-freqtrade-experiment/hmm-slope-experiment/execution/tradesv3.sqlite*
-freqtrade-experiment/hmm-slope-experiment/execution/data/
-freqtrade-experiment/mean-variance-paper/state/
-
-.env
+**/.env
+**/.env.*
+!**/.env.example
+**/.env.infra
+**/config.private.json
+**/config.local.json
+**/state/
+**/backups/
+**/user_data/logs/
+**/tradesv3*.sqlite*
+projects/freqtrade-experiment/hmm-slope-experiment/execution/ops/.env
+projects/freqtrade-experiment/hmm-slope-experiment/execution/config.private.json
+projects/freqtrade-experiment/hmm-slope-experiment/execution/.env.infra
+projects/freqtrade-experiment/hmm-slope-experiment/execution/dryrun/*.log
+projects/freqtrade-experiment/hmm-slope-experiment/execution/logs/
+projects/freqtrade-experiment/hmm-slope-experiment/execution/user_data/logs/
+projects/freqtrade-experiment/hmm-slope-experiment/execution/tradesv3.sqlite*
+projects/freqtrade-experiment/hmm-slope-experiment/execution/data/
+projects/freqtrade-experiment/mean-variance-paper/state/
 
 # Beads / Dolt files (added by bd init)
 .dolt/

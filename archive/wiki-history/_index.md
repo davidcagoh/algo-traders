@@ -21,9 +21,9 @@ Frozen inventory of the retired H3L wiki. Active entry points are
 - [`pre-register-strategy-kill-criteria.md`](../../docs/guides/pre-register-strategy-kill-criteria.md)
 - [`stress-test-across-regimes.md`](../../docs/guides/stress-test-across-regimes.md)
 - [`run-forward-accumulation.md`](../../docs/guides/run-forward-accumulation.md)
-- [`evaluate-portfolio-diversification.md`](../../evaluation-framework/docs/evaluate-portfolio-diversification.md)
-- [`validate-strategy-results.md`](../../evaluation-framework/docs/validate-strategy-results.md)
-- [`LIVE_OPERATIONS.md`](../../freqtrade-experiment/hmm-slope-experiment/execution/LIVE_OPERATIONS.md)
+- [`evaluate-portfolio-diversification.md`](../../packages/evaluation-framework/docs/evaluate-portfolio-diversification.md)
+- [`validate-strategy-results.md`](../../packages/evaluation-framework/docs/validate-strategy-results.md)
+- [`LIVE_OPERATIONS.md`](../../projects/freqtrade-experiment/hmm-slope-experiment/execution/LIVE_OPERATIONS.md)
 - [`strategy-archetypes.md`](../../docs/reference/strategy-archetypes.md)
 
 ## Retained Evidence

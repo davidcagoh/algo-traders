@@ -128,7 +128,7 @@ export HF_HOME=/w/20251/daveed/hf_cache
 export TORCH_HOME=/w/20251/daveed/torch_cache
 mkdir -p logs
 nvidia-smi
-forecast-evaluation/.venv/bin/timesfm-eval evaluate
+projects/forecast-evaluation/.venv/bin/timesfm-eval evaluate
 ```
 
 Create the workspace log directory before submission if required by Slurm.

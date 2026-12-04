@@ -9,12 +9,15 @@ single issue.
 | If you need to... | Read |
 |---|---|
 | Find or prepare market data | [Source market data](guides/source-market-data.md) |
+| Run a target-weight backtest | [Run the backtesting suite](guides/run-backtesting-suite.md) |
+| Explore shared series before writing a strategy | [Explore market data](guides/explore-market-data.md) |
+| Query or snapshot the read-only warehouse | [ClickHouse workflow](../packages/backtesting-suite/docs/clickhouse.md) |
 | Define stop rules before testing a strategy | [Pre-register strategy kill criteria](guides/pre-register-strategy-kill-criteria.md) |
 | Test whether a strategy survives a different market regime | [Stress-test across regimes](guides/stress-test-across-regimes.md) |
 | Accumulate forward evidence from a capped-history API | [Run forward accumulation](guides/run-forward-accumulation.md) |
-| Validate a strategy against multiple testing | [Validate strategy results](../evaluation-framework/docs/validate-strategy-results.md) |
-| Decide whether a candidate improves the portfolio | [Evaluate portfolio diversification](../evaluation-framework/docs/evaluate-portfolio-diversification.md) |
-| Deploy or monitor the paper execution path | [Live operations](../freqtrade-experiment/hmm-slope-experiment/execution/LIVE_OPERATIONS.md) |
+| Validate a strategy against multiple testing | [Validate strategy results](../packages/evaluation-framework/docs/validate-strategy-results.md) |
+| Decide whether a candidate improves the portfolio | [Evaluate portfolio diversification](../packages/evaluation-framework/docs/evaluate-portfolio-diversification.md) |
+| Deploy or monitor the paper execution path | [Live operations](../projects/freqtrade-experiment/hmm-slope-experiment/execution/LIVE_OPERATIONS.md) |
 
 ## Reference
 

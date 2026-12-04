@@ -10,4 +10,4 @@ paper-centric collection.
   status. Record-only notes remain here when no legal PDF can be mirrored.
 
 The scheduled discovery workflow is configured in
-[`../../quant-research-agent/paper-search-trigger.md`](../../quant-research-agent/paper-search-trigger.md).
+[`../../projects/quant-research-agent/paper-search-trigger.md`](../../projects/quant-research-agent/paper-search-trigger.md).

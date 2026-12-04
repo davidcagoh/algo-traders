@@ -19,12 +19,12 @@ Entries moved here from `session-log.md` by `/session-wrap`'s 5-entry cap. Newes
 ## 2026-08-06 — mean-variance-paper: independent forward accumulation built and run against real data; TON found delisted
 
 - Ethan proposed regime-scoping forward accumulation to post-October-2025-BTC-peak; agreed this has merit (see `decisions-archive.md`) since the real book's coins have no prior-cycle backtest history anyway. Rather than requesting Ethan's Vercel/Upstash credentials, built independent accumulation reusing `run_portfolio_short_funding.simulate()` unchanged — it's a pure deterministic function of the full price/funding history array, so re-running it daily and reading the latest metrics is mathematically identical to a persistent incremental tick, no external state store needed.
-- TDD'd `analysis/forward_accumulate.py` (`freqtrade-experiment/mean-variance-paper/tests/test_forward_accumulate.py`, 9 tests, no network): `check_dsr_binding` (N≥250 threshold), `check_kill_criteria` (decision-012's Kill If rules), `to_trial_record` (maps into `evaluation.ledger.TrialRecord`, `evidence_stage="paper"`). New `.venv` + `requirements.txt` for this directory (none existed before).
+- TDD'd `analysis/forward_accumulate.py` (`projects/freqtrade-experiment/mean-variance-paper/tests/test_forward_accumulate.py`, 9 tests, no network): `check_dsr_binding` (N≥250 threshold), `check_kill_criteria` (decision-012's Kill If rules), `to_trial_record` (maps into `evaluation.ledger.TrialRecord`, `evidence_stage="paper"`). New `.venv` + `requirements.txt` for this directory (none existed before).
 - **Real blocker found before any of this could run for real:** the actual 9-coin universe (`BTC, HYPE, PAXG, TRX, WLFI, VVV, TON, ZRO, XPL`) had no local data at all — only 6 unrelated proxy-backtest coins existed, 3 months stale. Fetched fresh 1h OHLCV + funding for all 9 via the existing `download_hyperliquid.py` (rate-limited on the last few funding calls, resolved via a longer backoff).
 - **Real finding: TON is delisted from Hyperliquid** (confirmed via the `/info` `meta` endpoint, `isDelisted: true`; its OHLCV data stops 2026-06-15). Excluded from forward accumulation (`EXCLUDED_COINS = {"TON"}` in `forward_accumulate.py`, `mean_variance_hl_universe.json` left unmodified as a historical record) — this is a real change to the actual book's tradable composition, not a script parameter, and needs relaying to Ethan regardless of what we do here.
 - **First real result** (window 2026-01-11 → 2026-08-06, 148 days — the most recent slice available given Hyperliquid's ~208-candle cap, computed retrospectively today, not yet genuine day-by-day observation): signed MV +18.58% return, Sharpe 1.26, Calmar 2.23 vs. equal-weight baseline's -4.42%/-0.01/-0.53 — dominates on every return-based metric. But signed MV's max drawdown (-23.40%) is worse than baseline's (-19.92%), which literally triggers decision-012's Kill If rule despite the otherwise dominant profile. Recorded as `gate_outcome="killed"` in `forward_accumulation_ledger.jsonl` per the pre-registered rule, but flagged as worth Ethan's judgment rather than treated as a decisive verdict — a single marginally-worse MDD overriding three strongly favorable metrics is exactly the kind of single-metric brittleness this project's own learnings warn against trusting blindly.
 - N=148 is below the DSR-binding threshold (250) — this result is directional, not yet statistically meaningful by the project's own standard.
-- User pushback, worth recording precisely: does killing on one MDD miss despite dominant Sharpe/Calmar/return reflect poorly on the evaluation stack's discipline? Distinguished two separate questions. Applying decision-012's Kill If rule as pre-registered (not loosening it after seeing an inconvenient result) is correct discipline — that's the entire point of pre-registration, and MDD is legitimately part of the L5 tail/path layer precisely because Sharpe is blind to loss clustering/timing. But treating a bare point-estimate MDD gap (-23.40% vs -19.92%, ~3.5pp, N=148, below the project's own DSR-binding floor) as decisive *is* a real gap: `evaluation-framework/evaluation/bootstrap.py`/`intervals.py` already exist for exactly this — putting a block-bootstrap CI on both MDDs would show whether that gap is real or noise at this sample size, and wasn't applied here. **Next-next step, not yet done:** bootstrap a CI on the MDD comparison before treating the kill as settled either way.
+- User pushback, worth recording precisely: does killing on one MDD miss despite dominant Sharpe/Calmar/return reflect poorly on the evaluation stack's discipline? Distinguished two separate questions. Applying decision-012's Kill If rule as pre-registered (not loosening it after seeing an inconvenient result) is correct discipline — that's the entire point of pre-registration, and MDD is legitimately part of the L5 tail/path layer precisely because Sharpe is blind to loss clustering/timing. But treating a bare point-estimate MDD gap (-23.40% vs -19.92%, ~3.5pp, N=148, below the project's own DSR-binding floor) as decisive *is* a real gap: `packages/evaluation-framework/evaluation/bootstrap.py`/`intervals.py` already exist for exactly this — putting a block-bootstrap CI on both MDDs would show whether that gap is real or noise at this sample size, and wasn't applied here. **Next-next step, not yet done:** bootstrap a CI on the MDD comparison before treating the kill as settled either way.
 
 **Next:** relay the TON delisting finding to Ethan (affects his actual book regardless of this script), rerun `forward_accumulate.py` daily to genuinely accumulate forward observations, bootstrap a CI on the MDD gap before treating the kill as settled, and revisit the flag with Ethan's input once there's more than one day of true forward data.
 
@@ -32,7 +32,7 @@ Entries moved here from `session-log.md` by `/session-wrap`'s 5-entry cap. Newes
 
 ## 2026-08-06 — evaluation-framework cleanup + Phase 7 (SPA/Reality Check) implemented
 
-- Cleaned up `evaluation-framework/` and root build junk: deleted untracked
+- Cleaned up `packages/evaluation-framework/` and root build junk: deleted untracked
   `.venv`, `.mypy_cache`, `.pytest_cache`, `.ruff_cache`, `.coverage`,
   `algo_eval_stack.egg-info` (~481M, none git-tracked); added
   `.mypy_cache/`, `.pytest_cache/`, `.ruff_cache/` to root `.gitignore`
@@ -49,7 +49,7 @@ Entries moved here from `session-log.md` by `/session-wrap`'s 5-entry cap. Newes
   filenames matching the directory's existing convention, and read both
   in full (30 + 17 pages).
 - Wrote an implementation plan as **Phase 7** in
-  `evaluation-framework/PLAN.md`, matching the existing phase format
+  `packages/evaluation-framework/PLAN.md`, matching the existing phase format
   (literature citation, concrete deliverables, test list, exit criteria),
   then implemented it fully in the same session: `evaluation/spa.py`
   (Hansen's studentized SPA test with three null-recentering variants
@@ -84,7 +84,7 @@ Entries moved here from `session-log.md` by `/session-wrap`'s 5-entry cap. Newes
   quick forward-only capture stub (poll Hyperliquid's order-book endpoint
   going forward, no historical backfill) was scoped as the option if this
   becomes relevant later.
-- Confirmed with the user that `evaluation-framework/PLAN.md` and
+- Confirmed with the user that `packages/evaluation-framework/PLAN.md` and
   `STATUS.md` should stay as project-local docs rather than being folded
   into the wiki's H3L structure — they're a phase-by-phase build spec with
   literature citations, not ephemeral cross-project state; the wiki's
@@ -112,7 +112,7 @@ forgotten — revisit once a strategy is actually live-paper-trading.
   corroborates this session's earlier proxy-backtest doubt about signed
   MV's edge.
 - Noted (git status) unrelated uncommitted changes in
-  `evaluation-framework/` (PLAN.md, STATUS.md, new `spa.py`/`test_spa.py`)
+  `packages/evaluation-framework/` (PLAN.md, STATUS.md, new `spa.py`/`test_spa.py`)
   and `literature/strategy-evaluation/` (two new PDFs, updated `_index.md`)
   that predate this session and weren't touched here — left alone, not
   part of this commit. Worth checking their origin next session (possibly
@@ -243,7 +243,7 @@ uncommitted `evaluation-framework`/`literature` changes noted above.
 ## 2026-08-06 — Scaffolded aurora-forecaster/, a new forecasting-archetype project
 
 - New top-level project `aurora-forecaster/`, separate from
-  `freqtrade-experiment/` because [DecisionIntelligence/Aurora](https://huggingface.co/DecisionIntelligence/Aurora)
+  `projects/freqtrade-experiment/` because [DecisionIntelligence/Aurora](https://huggingface.co/DecisionIntelligence/Aurora)
   ([arXiv:2509.22295](https://arxiv.org/abs/2509.22295)) is a pretrained
   multimodal generative forecasting foundation model (time series + text +
   image inputs, flow-matching decoder), not a Freqtrade strategy — it
@@ -320,7 +320,7 @@ uncommitted `evaluation-framework`/`literature` changes noted above.
   outside its one favorable window. This is evidence about the *method*,
   not the *actual book* (none of `HYPE, PAXG, TRX, WLFI, VVV, TON, ZRO,
   XPL` are in the proxy universe). See
-  `freqtrade-experiment/mean-variance-paper/analysis/results/cross_cycle_liquid_majors_proxy.md`
+  `projects/freqtrade-experiment/mean-variance-paper/analysis/results/cross_cycle_liquid_majors_proxy.md`
   for the full write-up and caveats.
 - Did not change `shrunk_mean_variance_signed`'s ledger `gate_outcome`
   (still `"passed"` at the `backtest` evidence stage — that's accurate for
@@ -333,7 +333,7 @@ uncommitted `evaluation-framework`/`literature` changes noted above.
 
 ## 2026-08-06 — Backfilled mean-variance-paper into the registry; migrated remaining hmm-slope-experiment drivers off duplicated formulas
 
-- Backfilled `freqtrade-experiment/mean-variance-paper/` into a new
+- Backfilled `projects/freqtrade-experiment/mean-variance-paper/` into a new
   `TrialLedger` (`analysis/backfill_ledger.py`, 43 trials + gap marker),
   reading `gate_outcome` mechanically off the pre-registered thresholds in
   decisions 011/012 (long-only and signed mean-variance kill criteria)
@@ -377,7 +377,7 @@ uncommitted `evaluation-framework`/`literature` changes noted above.
 
 ## 2026-08-06 — Extended TrialRecord with cross-project registry fields; backfilled hmm-slope-experiment
 
-- Extended `evaluation-framework/evaluation/ledger.py`'s `TrialRecord` with
+- Extended `packages/evaluation-framework/evaluation/ledger.py`'s `TrialRecord` with
   four optional fields toward the cross-project trial registry:  `project`,
   `venue`, `evidence_stage` (`backtest`/`paper`/`live`), `gate_outcome`
   (`passed`/`killed`/`pending`/`n/a`). All default to `None`, so existing
@@ -397,7 +397,7 @@ uncommitted `evaluation-framework`/`literature` changes noted above.
 - Not done: the `mean-variance-paper` project (part of the ~34-report-card
   backfill target) has no `TrialLedger` or backfill script yet — its result
   cards live at
-  `freqtrade-experiment/mean-variance-paper/analysis/results/*.md` and
+  `projects/freqtrade-experiment/mean-variance-paper/analysis/results/*.md` and
   haven't been reconstructed into ledger records. This is the next step for
   a real cross-project registry; right now the registry has one project in
   it.
@@ -406,18 +406,18 @@ uncommitted `evaluation-framework`/`literature` changes noted above.
 
 ## 2026-08-06 — Built evaluation-framework as an installable package; fixed a second DSR bug; migrated dsr_analysis.py
 
-- Decided `evaluation-framework/` priority: reusable package first, methods
+- Decided `packages/evaluation-framework/` priority: reusable package first, methods
   paper second. Archived the May manuscript/essay/worked-example to
   `archive/manuscript-2026-05/` (kept, not deleted — stale relative to the
   2026-08-05 literature scan and the `HmmSmaSlopeV2` live failure).
-- Built out all 6 phases of `evaluation-framework/PLAN.md`: `pyproject.toml`
+- Built out all 6 phases of `packages/evaluation-framework/PLAN.md`: `pyproject.toml`
   + CI (`.github/workflows/evaluation-framework-ci.yml`); an append-only
   trial ledger (`ledger.py`, backfilled for the HmmSmaSlope family with an
   explicit reconstruction-gap marker); CSCV/PBO (`pbo.py`) and block-bootstrap
   CIs (`bootstrap.py`/`intervals.py`); purged splits and a mechanically
   enforced holdout seal (`splits.py`/`holdout.py` — the real
   2026-06-01→12-31 forward window is now sealed at
-  `freqtrade-experiment/hmm-slope-experiment/analysis/holdout_seals.jsonl`);
+  `projects/freqtrade-experiment/hmm-slope-experiment/analysis/holdout_seals.jsonl`);
   funding-aware cost/slippage modeling (`costs.py`/`stress.py`); and
   benchmark/factor/regime decomposition plus backtest-to-live reconciliation
   with a three-valued PASS/FAIL/**INCOMPLETE** verdict (`live.py`) — the
@@ -455,7 +455,7 @@ across ~34 report cards in `hmm-slope-experiment/` plus `mean-variance-paper/`.
 
 - Drafted `HmmSmaSlopeV2Short` (short-side mirror of V2's HMM/slope signal) and
   `HmmSmaSlopeV2LongShort` (V2's long entries + the short entries combined), both in
-  `freqtrade-experiment/hmm-slope-experiment/research/strategies/`.
+  `projects/freqtrade-experiment/hmm-slope-experiment/research/strategies/`.
 - Backtested both on the same bull (Binance, market +190.83%) and bear (Hyperliquid,
   market -38.61%) windows V2 used. Short-only lost even in the bear window (-13.12%,
   MDD 16.07%, 3x the 5.5% kill threshold) — no edge, not a regime-timing problem.
@@ -480,7 +480,7 @@ first automated multi-thread literature PR before accepting adaptive keywords.
 - Consolidated all cross-project PDFs and source notes under root `literature/`; created authoritative crypto-market and strategy-evaluation indexes, including explicit records for unavailable PDFs.
 - Screened current evaluation methods, empirical audits, foundational inference, and surveys; downloaded and validated legally available PDFs with file-type, metadata, and text checks.
 - Flattened `literature/crypto-markets/` into stable-ID-first PDF/Markdown pairs and repaired every repository link to the new paths.
-- Reduced `quant-research-agent/` to automation and pattern documentation; configured six independent search threads with budgets, exclusions, immutable seeds, and PR-reviewed adaptive terms.
+- Reduced `projects/quant-research-agent/` to automation and pattern documentation; configured six independent search threads with budgets, exclusions, immutable seeds, and PR-reviewed adaptive terms.
 - Updated the scheduled Codex Action to advance every thread, log zero-result scans, validate changes, stage only `literature/`, and defer durable wiki claims until human review.
 - Validated all local PDFs, Markdown links, YAML, and whitespace after the migration.
 
@@ -491,11 +491,11 @@ first automated multi-thread literature PR before accepting adaptive keywords.
 
 ## 2026-08-05 — Consolidated the trading workspace and closed the Freqtrade experiment
 
-- Merged backtesting, strategy configuration, live execution, monitoring, and dated records into `freqtrade-experiment/hmm-slope-experiment/`; removed duplicated upstream Freqtrade and runtime artifacts.
+- Merged backtesting, strategy configuration, live execution, monitoring, and dated records into `projects/freqtrade-experiment/hmm-slope-experiment/`; removed duplicated upstream Freqtrade and runtime artifacts.
 - Stopped the Hetzner deployment and evaluated the Hyperliquid paper run: 21 closed trades, -3.54%, 4.8% win rate, and an eleven-loss streak; parked without live-capital graduation.
-- Merged reusable evaluation code and its evolving paper/essay outputs into the root `evaluation-framework/` project; moved primary PDFs and paper notes to root `literature/`, with `quant-research-agent/` retained as automation only.
+- Merged reusable evaluation code and its evolving paper/essay outputs into the root `packages/evaluation-framework/` project; moved primary PDFs and paper notes to root `literature/`, with `projects/quant-research-agent/` retained as automation only.
 - Applied the `/wiki` H3L structure: hot state at the root, evergreen notes in `concepts/`, grep-oriented archives, and historical equity evidence in `artifacts/`.
-- Rebasing before push surfaced collaborator-owned mean-variance and PC-neutral work; isolated its strategy, config, analysis, results, agent instructions, and paper monitors in `freqtrade-experiment/mean-variance-paper/`.
+- Rebasing before push surfaced collaborator-owned mean-variance and PC-neutral work; isolated its strategy, config, analysis, results, agent instructions, and paper monitors in `projects/freqtrade-experiment/mean-variance-paper/`.
 - Replaced the retired machine-local paper-search trigger with a scheduled/manual OpenAI Codex Action that opens reviewable pull requests; configured its encrypted `OPENAI_API_KEY` repository secret without committing the local key.
 - Repaired all repository references; validated Markdown links, Python syntax/imports, shell syntax, Compose configuration, and the 14-page LaTeX build.
 

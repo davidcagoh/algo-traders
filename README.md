@@ -20,6 +20,7 @@ Key paths:
 - [Execution records](projects/freqtrade-experiment/hmm-slope-experiment/execution/records/) — binding gate, checkpoints, final evaluation, and shutdown.
 - [Monitoring](projects/freqtrade-experiment/hmm-slope-experiment/monitoring/) — read-only SQLite → Supabase → Vercel tape.
 - [Mean-variance paper project](projects/freqtrade-experiment/mean-variance-paper/) — collaborator-owned signed-MV paper monitor, separate from live monitoring.
+- [Hyperliquid execution](projects/freqtrade-experiment/hyperliquid-execution/) — paper-first Freqtrade scaffold with a guarded live configuration.
 
 ## Archived forecasting experiment
 

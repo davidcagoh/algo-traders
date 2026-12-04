@@ -18,6 +18,7 @@ single issue.
 | Validate a strategy against multiple testing | [Validate strategy results](../packages/evaluation-framework/docs/validate-strategy-results.md) |
 | Decide whether a candidate improves the portfolio | [Evaluate portfolio diversification](../packages/evaluation-framework/docs/evaluate-portfolio-diversification.md) |
 | Deploy or monitor the paper execution path | [Live operations](../projects/freqtrade-experiment/hmm-slope-experiment/execution/LIVE_OPERATIONS.md) |
+| Run the reusable Hyperliquid paper/live scaffold | [Hyperliquid execution](../projects/freqtrade-experiment/hyperliquid-execution/README.md) |
 
 ## Reference
 

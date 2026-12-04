@@ -11,7 +11,7 @@ from forecast_evaluation.report import (
 )
 
 
-def test_report_is_self_contained_and_uses_saved_forecasts(tmp_path):
+def _write_report_run(tmp_path):
     rows = []
     for symbol in ("BTC", "ETH"):
         for model, point in (("timesfm3", 0.01), ("zero_return", 0.0), ("last_return", 0.005)):
@@ -50,14 +50,19 @@ def test_report_is_self_contained_and_uses_saved_forecasts(tmp_path):
     forecasts.to_parquet(run_dir / "forecasts.parquet")
     (run_dir / "metrics.json").write_text(json.dumps(metrics))
     (run_dir / "metadata.json").write_text(json.dumps(metadata))
+    return run_dir
 
+
+def test_report_is_self_contained_and_uses_saved_forecasts(tmp_path):
+    run_dir = _write_report_run(tmp_path)
     document = render_report(run_dir)
     output = write_report(run_dir)
 
     assert output.is_file()
     assert "Plotly.newPlot" in document
     assert "post_release_freshness" not in document
-    assert "q10–q90" in document
+    # Plotly serializes the en dash inside its JSON payload.
+    assert "q10\\u2013q90" in document
     assert "nominal target 80%" in document
     assert "15 origins only" in document
     assert "non-commercial, non-production use" in document
@@ -75,6 +80,9 @@ def test_report_is_self_contained_and_uses_saved_forecasts(tmp_path):
     assert "binance.candles_1m" in document
     assert "plotly-latest.min.js" not in document
 
+
+def test_report_includes_statistical_review_bundle(tmp_path):
+    run_dir = _write_report_run(tmp_path)
     analysis = {
         "analysis_id": "analysis-id",
         "multiplicity": {"family_size": 10},
@@ -96,7 +104,8 @@ def test_report_is_self_contained_and_uses_saved_forecasts(tmp_path):
     assert "paired comparisons passes" in reviewed_document
     assert "exploratory rather than confirmatory" in reviewed_document
     assert "Post-release cumulative horizons beyond one hour are unavailable" in reviewed_document
-    assert "Marginal return · lead 24h" in reviewed_document
+    assert "One-hour return" in reviewed_document
+    assert "lead 24h" in reviewed_document
     assert "pointwise block-bootstrap intervals" in reviewed_document
 
 

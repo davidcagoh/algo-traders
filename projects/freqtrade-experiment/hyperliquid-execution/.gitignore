@@ -1,0 +1,8 @@
+.env
+.env.*
+!ops/.env.example
+config.private.json
+state/
+logs/
+backups/
+data/

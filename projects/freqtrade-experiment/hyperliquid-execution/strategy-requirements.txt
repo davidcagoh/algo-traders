@@ -1,0 +1,2 @@
+# Add exact strategy dependencies here. The pinned Freqtrade image already
+# contains the runtime needed by InfrastructureSmoke and the default stack.

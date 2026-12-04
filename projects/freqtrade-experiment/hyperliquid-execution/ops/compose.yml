@@ -1,0 +1,47 @@
+services:
+  freqtrade:
+    build:
+      context: ..
+      dockerfile: ops/Dockerfile
+    image: algo-traders/hyperliquid-execution
+    restart: unless-stopped
+    stop_grace_period: 30s
+    volumes:
+      - ..:/freqtrade/user_data
+      - ../strategies:/freqtrade/strategies:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      FREQTRADE__API_SERVER__PASSWORD: "${FT_API_PASSWORD:?set in ops/.env}"
+      FT_API_USERNAME: "${FT_API_USERNAME:-freqtrade}"
+      FT_API_PASSWORD: "${FT_API_PASSWORD:?set in ops/.env}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        python /freqtrade/user_data/scripts/preflight.py
+        /freqtrade/user_data/config.json /freqtrade/user_data/config.private.json &&
+        freqtrade trade
+        --config /freqtrade/user_data/config.json
+        --config /freqtrade/user_data/config.private.json
+        --strategy ${FREQTRADE_STRATEGY:-InfrastructureSmoke}
+        --strategy-path /freqtrade/strategies
+        --logfile /freqtrade/user_data/logs/freqtrade.log
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  healthcheck:
+    image: alpine:3.20
+    restart: unless-stopped
+    depends_on:
+      - freqtrade
+    environment:
+      HEARTBEAT_URL: "${HEARTBEAT_URL:-}"
+      FT_API_USERNAME: "${FT_API_USERNAME:-freqtrade}"
+      FT_API_PASSWORD: "${FT_API_PASSWORD:?set in ops/.env}"
+    volumes:
+      - ./healthcheck.sh:/healthcheck.sh:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["apk add --no-cache curl >/dev/null && while true; do /healthcheck.sh; sleep 300; done"]

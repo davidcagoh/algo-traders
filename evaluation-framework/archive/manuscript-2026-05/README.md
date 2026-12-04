@@ -10,7 +10,7 @@ draft. Archived 2026-08-06, not deleted, because:
   reconciled with it (`essay.md` still called the dry-run future work and
   the book "a defensible candidate" at time of archiving).
 - They predate the 2026-08-06 DSR carve-out fix
-  (`../../wiki/decisions-archive.md`), so any DSR discussion in the prose
+  (`../../../archive/wiki-history/decisions-archive.md`), so any DSR discussion in the prose
   reflects the superseded kurtosis-demotion behavior.
 - Priority is the reusable package (`evaluation/`) first, methods paper
   second — see `../../STATUS.md`.

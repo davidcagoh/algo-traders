@@ -27,7 +27,7 @@ A strategy that is **Pareto-non-dominated across multiple negatively-correlated 
 | Regime | HMM state, SMA-regime, vol-regime | n_states, lookback |
 | Flow | OI imbalance, liquidation cascade, taker imbalance | window, threshold |
 
-Strategies are compositions: `(regime_filter) AND (entry_signal) → (exit_rule)`. ~6 families × 2–3 hyperparams each → ~10³ configs, not 10⁶. Auditable, finite, covers the archetypes from `wiki/concepts/strategy-archetypes.md`.
+Strategies are compositions: `(regime_filter) AND (entry_signal) → (exit_rule)`. ~6 families × 2–3 hyperparams each → ~10³ configs, not 10⁶. Auditable, finite, covers the archetypes in [strategy-archetypes.md](strategy-archetypes.md).
 
 ### 2. Pareto objectives that are negatively correlated under noise
 

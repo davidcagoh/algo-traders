@@ -1,10 +1,27 @@
-# Cross-Validation and Deflation
+# Validate Strategy Results
 
-**Status:** Reference notes. Last updated 2026-05-09.
+Use this guide once a search tests more than one configuration, or whenever an
+LLM iterates on strategy parameters. The procedure combines honest
+out-of-sample evaluation, multiple-testing deflation, and a final sealed holdout.
 
-How to validate strategy results once you're running more than one configuration. Applies to any sweep, hyperparameter search, or LLM-iterated refinement loop.
+## Preconditions
 
----
+- Define the full candidate set and the true search size before scoring.
+- Define the held-out window and its required regime coverage.
+- Pre-register the DSR, PBO, Pareto, and held-out gates.
+- Keep the ledger append-only and include discarded trials.
+
+## Procedure
+
+1. Use walk-forward CV as the minimum split and purged/combinatorial CV at sweep
+   scale.
+2. Require each fold to contain enough trades and the regimes the strategy is
+   meant to survive.
+3. Compute DSR using the true trial count and a representative cross-trial
+   Sharpe variance.
+4. Compute PBO as an independent consistency check.
+5. Apply only the pre-registered gate to the leaderboard.
+6. Run the surviving configuration once on the sealed holdout.
 
 ## Why this matters
 
@@ -87,13 +104,23 @@ Held-out window: <date range, untouched>
 
 Commit this to the repo before the first run. After the run, only configs that clear the pre-registered gate get a leaderboard row.
 
-**Correction (2026-08-06):** pre-registration is not a substitute for DSR/PBO as a gate — it removes researcher degrees of freedom (silently moved thresholds, post-hoc criteria) but does not correct for cross-trial dependence, non-normality, or the sampling distribution of the selected maximum. Those require DSR/PBO/SPA on their own terms. See `../decisions-archive.md` (2026-08-06 entry) and `evaluation-framework/evaluation/dsr.py`'s module docstring for the specific carve-out that conflated the two.
+**Correction (2026-08-06):** pre-registration is not a substitute for DSR/PBO as a gate — it removes researcher degrees of freedom (silently moved thresholds, post-hoc criteria) but does not correct for cross-trial dependence, non-normality, or the sampling distribution of the selected maximum. Those require DSR/PBO/SPA on their own terms. See the [historical decision archive](../../archive/wiki-history/decisions-archive.md) and `evaluation/dsr.py`.
 
 ---
 
-## Anti-patterns
+## Stop/Failure Conditions
 
 - **Reporting the best of N without disclosing N.** Sharpe of 2.5 from a sweep of 1000 configs is not the same as Sharpe 2.5 from a single hypothesis-driven backtest. The leaderboard should record both the metric and the search size.
 - **Iterating on the held-out window.** Once you peek, it's no longer held out. Burn it and use a new one.
 - **CV without purge or embargo.** Adjacent folds will leak; you'll get inflated OOS scores that collapse live.
 - **Single-fold "OOS" as a deflation substitute.** One held-out window passes by chance ~50% of the time for a noise strategy. CPCV gives you the variance across paths, which is the actual signal.
+
+## Output
+
+Record the search-space size, split design, per-fold metrics, DSR/PBO inputs,
+pre-registered gate, and one-shot holdout result.
+
+## Evidence
+
+- [Evaluation framework tests](../tests/)
+- [Evaluation framework API and module map](../evaluation/README.md)

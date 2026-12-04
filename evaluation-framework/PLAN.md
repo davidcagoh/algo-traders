@@ -6,7 +6,7 @@ docstrings as each module is written.
 
 **Status (2026-08-06): Phases 0-7 complete.** 162 tests, clean
 ruff/black/mypy. The DSR standalone fix (originally part of Phase 1 / 6.1)
-landed first — see `../wiki/decisions-archive.md` (2026-08-06 entry) and
+landed first — see `../archive/wiki-history/decisions-archive.md` (2026-08-06 entry) and
 `evaluation/dsr.py`. See `evaluation/README.md` for the module map, worked
 example, and design notes. Phase 7 (SPA/Reality Check) closed the one
 remaining stretch item once its blocking sources (White 2000, Hansen 2005
@@ -172,8 +172,9 @@ survey (factor controls, survivorship bias, deployment realism); Jadouli
   module to its literature source.
 - `evaluation/__init__.py`: extend `__all__`; add a test asserting `__all__`
   matches actual exports.
-- Cross-reference `../wiki/concepts/cv-and-deflation.md` and
-  `../wiki/concepts/kill-criteria.md` to the new enforcement mechanisms
+- Cross-reference [`docs/validate-strategy-results.md`](docs/validate-strategy-results.md)
+  and [`../docs/guides/pre-register-strategy-kill-criteria.md`](../docs/guides/pre-register-strategy-kill-criteria.md)
+  to the new enforcement mechanisms
   (`evaluation.splits`, `evaluation.holdout`).
 - If/when the archived manuscript resumes: start from `STATUS.md` and the
   current literature index, not from `archive/manuscript-2026-05/` — those

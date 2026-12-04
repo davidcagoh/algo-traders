@@ -40,7 +40,7 @@ Extras: `freqtrade` (pyarrow, for `.feather` ZIP reading), `factor`
 | `live.py` | Backtest-to-live reconciliation with a three-valued verdict (PASS/FAIL/**INCOMPLETE**) | Liu 2026; Jadouli 2026 |
 
 Every citation above resolves to an entry in
-[`../literature/strategy-evaluation/_index.md`](../literature/strategy-evaluation/_index.md).
+[`../../literature/strategy-evaluation/_index.md`](../../literature/strategy-evaluation/_index.md).
 
 ## Worked example: ledger → splits → costs → metrics+CI → PBO/SPA → benchmark/factor/regime → live reconcile
 
@@ -132,7 +132,7 @@ requires a logged reason and decision reference.
   DSR formula already absorbs skew/kurtosis by construction; a separate
   kurtosis carve-out double-counted the correction and is what let a
   DSR=0.000 strategy reach paper trading. See
-  `../wiki/decisions-archive.md` (2026-08-06).
+  `../../archive/wiki-history/decisions-archive.md` (2026-08-06).
 - **`reconcile()`'s INCOMPLETE verdict is not FAIL.** A pre-registered gate
   that didn't collect enough trades is missing evidence, not evidence of
   failure — collapsing the two loses information a later decision might need.

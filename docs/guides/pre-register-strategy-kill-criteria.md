@@ -1,10 +1,28 @@
-# Kill Criteria
+# Pre-Register Strategy Kill Criteria
 
-**Status:** Cross-project methodology. Last updated 2026-05-16.
+Use this procedure before a strategy graduates from backtesting to paper trading
+or live capital. The structure is portable across venues; thresholds must be
+calibrated to the strategy family, horizon, and market.
 
-Pre-registered retirement rules for any strategy that graduates from a backtest leaderboard to paper-trading or live capital. Applies equally to the Hyperliquid backtesting subproject and the feishu Chinese A-share subproject — venue-specific thresholds differ, but the structure is the same.
+## Preconditions
 
----
+- Freeze the strategy name and code path.
+- Select a validation window that contains the regimes the strategy must survive.
+- Identify the strategy family's primary failure mechanism.
+- Record the calibration source for every threshold.
+
+## Procedure
+
+1. Write a dated decision record before logging any result that could influence
+   the thresholds.
+2. Define all four canonical hard-kill axes: drawdown, consecutive losses,
+   rolling return-flat, and walk-forward risk-adjusted performance.
+3. Add one family-specific axis that directly measures the strategy's premise.
+4. Define continuous shrinkage if the strategy is regime-conditional.
+5. Define the revise-versus-kill review, including its deadline and outputs.
+6. Define the quarterly walk-forward review and retirement conditions.
+7. Commit the record before the first tested result and only change it through a
+   new dated decision that explicitly supersedes it.
 
 ## Why pre-register
 
@@ -211,10 +229,22 @@ The cadence is **quarterly** because shorter windows are noise-dominated at typi
 
 ---
 
+## Stop/Failure Conditions
+
+- A threshold without a calibration source is not pre-registration.
+- A breach near the threshold, a single-event breach, or a portfolio-justified
+  breach triggers review, not an informal override.
+- A failed strategy retires. A changed strategy requires a new pre-registered
+  specification.
+
+## Output
+
+The dated decision record, the live reconciliation verdict, review notes, and
+the resulting continue/shrink/kill decision.
+
 ## Cross-references
 
-- `learnings.md` open hypothesis #2 — original cross-project hypothesis on kill criteria, plus the Davies/Ravagnani references that motivate continuous shrinkage.
-- `learnings.md` "Six-layer evaluation stack" entry (2026-05-16) — L1–L6 layered evaluation. Kill criteria operate at L1–L3 (hard thresholds) and L6 (portfolio-additive review), with L4–L5 informing calibration of the underlying metrics.
-- [`methodology/cv-and-deflation.md`](cv-and-deflation.md) — pre-registration discipline applied to sweep gating; same anti-tinker principle.
-- [`methodology/multi-objective-search.md`](multi-objective-search.md) — Pareto-front frame; kill criteria are how a Pareto-frontier strategy gets demoted off the frontier.
+- [Validate strategy results](../../evaluation-framework/docs/validate-strategy-results.md) — pre-registration applied to sweep gating.
+- [Multi-objective search design](../reference/multi-objective-search-design.md) — how a strategy enters and leaves a Pareto frontier.
+- [Historical cross-project findings](../../archive/wiki-history/learnings-archive.md) — Davies/Ravagnani references and prior kill-rule findings.
 - Backtesting decision docs [`004`](../../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/2026-05-10-decision-004-kill-criteria-sma-regime-180.md), [`006`](../../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/2026-05-16-decision-006-kill-criteria-pairs.md), [`007`](../../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/2026-05-16-decision-007-kill-criteria-cross-sectional.md), [`008`](../../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/2026-05-16-decision-008-kill-criteria-funding-mr.md) — concrete worked examples of the four canonical axes + family axis + continuous shrinkage.

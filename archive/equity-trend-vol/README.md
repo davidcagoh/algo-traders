@@ -6,3 +6,5 @@ Freqtrade cleanup; these records remain as evidence for the cross-cycle and
 pre-registration methodology.
 
 This archive is not part of the Freqtrade experiment.
+
+Reusable procedure: [`docs/guides/stress-test-across-regimes.md`](../../docs/guides/stress-test-across-regimes.md).

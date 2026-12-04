@@ -21,8 +21,8 @@ Read completely:
 - `literature/_index.md`
 - every enabled thread's configured index
 - `literature/search-log.md`
-- `wiki/open-threads.md`
-- `wiki/learnings-archive.md` entries relevant to the configured threads
+- `bd ready` and issues relevant to the configured threads
+- `docs/README.md`
 
 Reconcile files on disk against the indexes before searching. Treat this as a
 delta run from the most recent search-log date. Never rediscover or duplicate an
@@ -77,9 +77,9 @@ Markdown note beside the PDF, sharing its filename stem where possible, with:
   read.
 
 Scheduled runs must label new interpretive source notes `Review status: draft`.
-Do not promote new claims into the durable wiki during an unattended run. The
-pull request is the mandatory human characterization checkpoint. Wiki synthesis
-may be added in a later reviewed session.
+Do not promote new claims into active guides during an unattended run. The pull
+request is the mandatory human characterization checkpoint. Procedural
+synthesis may be added in a later reviewed session.
 
 ### 6. Refine keywords conservatively
 
@@ -88,8 +88,8 @@ Follow `keyword_policy` in `literature/search-config.yml`:
 - never delete or rewrite seed terms;
 - add at most the configured number of candidate terms to that thread's
   `adaptive_terms` list;
-- require support from the configured number of relevant sources or a direct
-  root-wiki open thread;
+- require support from the configured number of relevant sources or a relevant
+  Beads issue;
 - record the proposed term, supporting sources, target thread, and reason in
   `literature/search-log.md`;
 - let a human-reviewed pull request decide whether the term remains.

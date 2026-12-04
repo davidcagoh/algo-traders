@@ -80,5 +80,5 @@ After step 5, write the paper in 1-2 focused sessions and post to arXiv. Hold co
 - `2026-05-16-decision-006-kill-criteria-pairs.md` — pairs kill criteria (and the K1 = 8% precedent)
 - `2026-05-16-decision-007-kill-criteria-cross-sectional.md`
 - `2026-05-16-decision-008-kill-criteria-funding-mr.md`
-- `../../../../../wiki/concepts/correlation-and-mdb.md`
+- [`evaluate-portfolio-diversification.md`](../../../../../evaluation-framework/docs/evaluate-portfolio-diversification.md)
 - `../../../../../evaluation-framework/worked-example.md` (the dense internal writeup that served as the prose substrate for the paper)

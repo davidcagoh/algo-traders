@@ -35,7 +35,7 @@ collections. Directory conventions belong in [`README.md`](README.md).
   access failures, and keyword proposals for every run.
 - [`../quant-research-agent/paper-search-trigger.md`](../quant-research-agent/paper-search-trigger.md)
   defines unattended operating rules. New interpretive notes remain drafts
-  until reviewed; durable synthesis is promoted separately to the wiki.
+  until reviewed; durable synthesis is promoted separately to `docs/`.
 
 ## Inventory rules
 
@@ -44,6 +44,7 @@ collections. Directory conventions belong in [`README.md`](README.md).
   status; lack of a local PDF is not a reason to lose the citation.
 - Validate local PDFs with file type, PDF metadata, and first-page text checks.
 - Do not duplicate a PDF across collections; link to its owning copy.
-- Source notes describe evidence and limitations but are not durable wiki facts.
+- Source notes describe evidence and limitations but are not durable procedures or
+  reference claims until reviewed.
 
 Last reconciled: 2026-08-05.

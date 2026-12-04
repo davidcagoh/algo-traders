@@ -15,7 +15,7 @@ already moved past the May draft.
   Check) are done — see `PLAN.md` and `evaluation/README.md`'s module map.
 - DSR: kurtosis carve-out removed, trial-count derivation fixed, and (found
   while re-running the DSR-vs-PBO head-to-head) narrow-family `sharpe_var`
-  under-estimation fixed — 2026-08-06, see `../wiki/decisions-archive.md`
+  under-estimation fixed — 2026-08-06, see `../archive/wiki-history/decisions-archive.md`
   and `evaluation/dsr.py`.
 - The 2026-06-01 through 2026-12-31 forward window is sealed —
   `freqtrade-experiment/hmm-slope-experiment/analysis/holdout_seals.jsonl`

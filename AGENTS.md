@@ -125,4 +125,11 @@ bd prime                # Refresh Beads context
 - Keep persistent project memory in Beads via `bd remember`; do not create ad hoc memory files.
 
 **Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
+
+
+## Task Completion Commit
+
+For each successfully completed Beads task, verify the task-specific changes, stage only those files, and commit locally before closing the Beads issue. Check the staged diff to prevent unrelated or pre-existing changes from entering the commit. Include the Beads issue ID in the commit subject. Do not push or sync unless separately authorized. If there are no file changes, record the successful outcome in Beads and close the task without creating an empty commit.
+
+
 <!-- END BEADS CODEX SETUP -->

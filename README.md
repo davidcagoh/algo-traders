@@ -1,7 +1,7 @@
 # Algo Traders
 
 Algorithmic-trading research workspace with one completed crypto experiment,
-shared evaluation tooling, a cross-cutting knowledge base, literature, and
+shared evaluation tooling, procedural documentation, literature, and
 active writing projects.
 
 ## Current experiment
@@ -26,13 +26,14 @@ Key paths:
 [`archive/aurora-forecaster/`](archive/aurora-forecaster/) — forecasting archetype using
 [DecisionIntelligence/Aurora](https://huggingface.co/DecisionIntelligence/Aurora),
 a pretrained multimodal generative forecaster. Archived for reference; see its
-README and the wiki for the recorded results and open research questions.
+README and [`archive/wiki-history/`](archive/wiki-history/) for recorded results
+and open research questions.
 
 ## Shared material
 
 - [Backtesting guide](backtest_guide.md) — beginner-friendly steps from a strategy class to reports and cost sweeps.
 - [EDA guide](EDA_guide.md) — beginner-friendly steps for finding, plotting, correlating, and regressing time series.
-- [Wiki](wiki/) — H3L hot/cold knowledge base with active threads, archives, concepts, and retained artifacts.
+- [Documentation](docs/README.md) — cross-project guides, owned procedures, and reference material.
 - [Market dataset](market_data/DATASET_CHECKLIST.md) — shared crypto, derivatives, macro, market, on-chain, DeFi, and sentiment store with coverage checklist.
 - [Time-series lab](timeseries-lab/) — searchable notebook API for loading, transforming, plotting, correlating, and regressing any stored series.
 - [Backtesting suite](backtesting-suite/) — platform-agnostic target-weight simulation with independently configured execution and transaction costs.
@@ -54,9 +55,9 @@ algo-traders/
 ├── evaluation-framework/  # evaluation code and evolving publication outputs
 ├── literature/             # PDFs and paper notes
 ├── quant-research-agent/   # reusable autonomous-research workflow
-└── wiki/                   # H3L shared knowledge and hot state
+└── docs/                   # project guides, procedures, and reference material
 ```
 
 The archived SGX/IDX/HSI `trend_vol` records remain under
-[`wiki/artifacts/equity-trend-vol/`](wiki/artifacts/equity-trend-vol/); their
+[`archive/equity-trend-vol/`](archive/equity-trend-vol/); their
 implementation is not part of this repository.

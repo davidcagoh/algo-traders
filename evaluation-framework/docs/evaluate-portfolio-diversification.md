@@ -1,13 +1,29 @@
-# Correlation and Marginal Diversification Benefit (MDB)
+# Evaluate Portfolio Diversification
 
-**Purpose:** Define how we measure whether a candidate strategy *adds independent signal* to the existing paper-trade book, rather than just duplicating it.
+Use this guide when deciding whether a candidate strategy adds independent
+signal to the existing book rather than duplicating it. Report these three
+numbers alongside standalone performance:
 
-This doc is the methodology spine for the "is this strategy worth deploying?" question. Per pre-decisions locked in decision 005, every candidate strategy in `_index.md` reports three numbers alongside its standalone metrics:
 - `corr_to_book` — Pearson correlation of daily wallet returns with the book's combined return
 - `MDB-rp` (headline) — Sharpe of (book ∪ {candidate}) minus Sharpe of book, under risk-parity weights
 - `robust?` — boolean: positive MDB under *all three* weighting schemes
 
----
+## Preconditions
+
+- Use a shared return matrix with an explicit annualisation and missing-day rule.
+- Define the current book before evaluating a candidate.
+- Require positive standalone performance before interpreting a diversification
+  result. Adding a losing orthogonal strategy still loses money.
+
+## Procedure
+
+1. Build the daily returns matrix and correlation matrix.
+2. Compute MDB under equal-weight, risk-parity, and long-only mean-variance
+   schemes.
+3. Treat the candidate as robust only if all three values are positive.
+4. Investigate disagreement between risk-parity and equal-weight before
+   deploying the candidate.
+5. Append the candidate only after it passes the standalone and held-out gates.
 
 ## Why correlation is not enough
 
@@ -103,9 +119,12 @@ The robust flag catches both cases — it requires *all three* schemes to agree.
 
 ## Implementation
 
-Code: `analysis/eval_layers.py` — functions `build_returns_matrix`, `correlation_matrix`, `marginal_diversification_benefit`, `mdb_robust_flag`, `render_heatmap`.
+Code: [`correlation_mdb.py`](../evaluation/correlation_mdb.py) — functions
+`correlation_matrix`, `marginal_diversification_benefit`, and
+`mdb_robust_flag`.
 
-Driver: `analysis/run_correlation_mdb.py` — reads all 12 A1.5 ZIPs, emits `analysis/reports/correlation_matrix.png` + `analysis/reports/_correlation_table.json`.
+Driver: [`run_correlation_mdb.py`](../../freqtrade-experiment/hmm-slope-experiment/research/analysis/run_correlation_mdb.py)
+— reads the project ZIPs and emits the correlation matrix and table.
 
 Run after each new strategy backtest:
 
@@ -115,9 +134,21 @@ Run after each new strategy backtest:
 
 ---
 
-## Open questions
+## Known Limitations
 
-1. **Pairwise-complete observations** as a v2 to current zero-fill. Would change correlations on strategies with very different trade frequencies.
-2. **Rolling 90-day correlation** rather than global intersection. Would surface regime-conditional correlation breakdowns (e.g. do strategies decorrelate more in bears than in bulls?).
-3. **MDB stability at small book sizes.** With book = {T3} alone, MDB depends entirely on (corr_to_T3, vol_ratio). When book grows to 3+ strategies, MDB becomes a richer measurement.
-4. **Held-out MDB.** Currently MDB is computed in-sample. The forward held-out window (Binance 2026-06 → 2026-12, locked by Q3) will produce a one-shot OOS MDB at D2 ship.
+- Pairwise-complete observations would change correlations for strategies with
+  very different trade frequencies.
+- Rolling correlation would expose regime-conditional correlation changes.
+- MDB is weak when the book contains only one strategy.
+- The historical driver computes MDB in-sample; use a held-out result before
+  making a deployment claim.
+
+## Output
+
+Record `corr_to_book`, all three MDB values, the robust flag, the book
+composition, and the return-matrix assumptions in the owning experiment.
+
+## Evidence
+
+- [Correlation/MDB tests](../tests/test_correlation_mdb.py)
+- [Evaluation framework package](../evaluation/README.md)

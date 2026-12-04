@@ -1,12 +1,20 @@
-# Data Sourcing
+# Source Market Data
 
-**Status:** Working notes. Last updated 2026-10-14.
+Use this guide before adding a downloader or choosing a source for a research
+question. Prefer an existing project path or a boring public API over a custom
+scraper.
 
-Default order of preference for market data, with the rationale for each. Goal: avoid reaching for exotic tools when boring free APIs cover the case.
+## Preconditions
 
----
+- Name the asset class, venue, frequency, history window, and point-in-time
+  requirements.
+- Check whether the project already has a verified downloader.
+- Check whether the data contract supports the intended experiment. Accessibility
+  alone does not make a warehouse table strategy-ready.
 
-## Default order
+## Procedure
+
+Use the first source that satisfies the data contract:
 
 1. **Subproject's existing downloader** — if a subproject already has a verified path (e.g. `freqtrade-experiment/hmm-slope-experiment/research/scripts/download_hyperliquid.py`), use it. Don't reimplement.
 2. **`ccxt`** — unified Python library wrapping ~100+ exchanges. Free, no auth for public endpoints. Covers OHLCV, funding rates, order book snapshots, public trades. First choice for any new exchange.
@@ -14,6 +22,10 @@ Default order of preference for market data, with the rationale for each. Goal: 
 4. **Exchange S3 archives** — for bulk historical data that REST APIs cap (e.g., Hyperliquid L2 snapshots at `s3://hyperliquid-archive/market_data/`). Massive; only ingest when a specific hypothesis needs it.
 5. **`yfinance`** — equities/ETFs/spot crypto, daily and hourly. Free. Use for macro covariates (SPY, DXY, VIX, gold) feeding into a crypto regime model. **Not** a perp/funding/intraday source.
 6. **Scrapers (`Scrapling`, `playwright`, etc.)** — only when the data exists in a website but not in any API. Bookmark, don't default.
+
+After selecting a source, save an immutable snapshot with a manifest and content
+hash when the question needs reproducibility. Keep credentials out of manifests,
+logs, and artifacts.
 
 ## Personal ClickHouse warehouse
 
@@ -84,9 +96,21 @@ does not by itself make a dataset valid for a strategy or backtest.
 
 ---
 
-## Anti-patterns
+## Stop/Failure Conditions
 
-- **Reimplementing what ccxt already wraps.** Confirm ccxt doesn't cover the endpoint before writing custom requests code.
-- **Scraping when an API exists.** Adds anti-bot fragility; loses the rate-limit guarantees the API gives you.
-- **Mixing CEX and DEX history without flagging the venue change.** Microstructure differences (fee, funding mechanism, liquidity tier) are not just numerical — they change which strategies work.
-- **Ingesting S3 archives "in case we need them."** Storage cost is real; ingest only when an experiment is queued that needs them.
+- Stop and reuse the existing downloader if one already satisfies the contract.
+- Do not scrape when an API exists.
+- Do not mix CEX and DEX history without recording the venue change.
+- Do not treat a copied table as runnable until price, return, identifier,
+  point-in-time, execution, and settlement semantics are validated.
+
+## Output
+
+Record the source, query or endpoint, snapshot path, manifest/hash, coverage, and
+any known semantic limitations in the owning experiment.
+
+## Evidence
+
+- [ClickHouse guide](../../david_clickhouse_guide.md)
+- [Dataset checklist](../../market_data/DATASET_CHECKLIST.md)
+- [Historical sourcing notes](../../archive/wiki-history/learnings-archive.md)

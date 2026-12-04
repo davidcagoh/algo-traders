@@ -107,4 +107,4 @@ draw a cumulative fan from summed marginal quantiles.
 
 - Google Research announcement, 2026-08-31: <https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/>
 - Reviewed TimesFM 3.0 API and license notes:
-  [`../wiki/skills/timesfm-forecasting/references/timesfm3.md`](../wiki/skills/timesfm-forecasting/references/timesfm3.md)
+  [`../.agents/skills/timesfm-forecasting/references/timesfm3.md`](../.agents/skills/timesfm-forecasting/references/timesfm3.md)

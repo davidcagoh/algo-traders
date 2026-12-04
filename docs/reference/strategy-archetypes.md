@@ -2,11 +2,11 @@
 
 <!-- Source: derived from IMC Prosperity podium writeups (P1 2023, P2 2024, P3 2025), generalised for equities and crypto spot -->
 
-**Annotation convention:** `Backtester notes` sections contain one-line pointers to `analysis/reports/*.md` or `wiki/learnings-archive.md` where findings live. Do not restate findings inline — that creates a second source of truth. If a backtest result is relevant to an archetype, add: `> See analysis/reports/<date>-<strategy>.md — <one-sentence summary>.`
+**Annotation convention:** `Backtester notes` sections contain one-line pointers to `analysis/reports/*.md` or the archived historical findings where evidence lives. Do not restate results inline — that creates a second source of truth. If a backtest result is relevant to an archetype, add: `> See analysis/reports/<date>-<strategy>.md — <one-sentence summary>.`
 
 **Scope note:** This taxonomy is HFT/prop-desk in origin. Archetypes #1 (market making), #2 (regression MM), #5 (options), and #6 (order flow) require tick-level or L2 data we don't have in this setup (OHLCV-only, 1h/4h). Archetypes #3 (stat arb / ETF spread), #4 (mean reversion), and #7 (cross-exchange) are applicable at our timeframes and are annotated with current findings.
 
-**Relation to learnings.md:** `wiki/learnings-archive.md` records what we've confirmed/ruled-out/hypothesised from actual runs. This file records how each archetype works in principle. They answer different questions and should stay separated.
+**Relation to historical findings:** [`archive/wiki-history/learnings-archive.md`](../../archive/wiki-history/learnings-archive.md) records what was confirmed, ruled out, or hypothesised in past runs. This file records how each archetype works in principle. They answer different questions and stay separated.
 
 ---
 
@@ -256,7 +256,7 @@ size_B = size_A * β * price_A / price_B  # adjust for β
 - For ETF arbitrage in equities: creation/redemption mechanism means large players can arbitrage to zero; retail edge is limited to intraday micro-dislocations
 
 **Backtester notes:**
-> Funding-rate carry is the closest applicable variant for this setup: perp funding rate = implicit spread between the perpetual and a synthetic spot position. See `wiki/learnings-archive.md` H4 (open hypothesis) for the current state — DEX carry on Drift has empirical Sharpe 23.55 (Zhivkov 2025), but ~60% of apparent edge is eaten by costs at threshold <20 bps. Hyperliquid-specific threshold and fee structure not yet empirically tested; funding-rate data collector not yet built. ETH/BTC or SOL/BTC cointegration spread is a separate untested variant at this setup's 1h/4h resolution.
+> Funding-rate carry is the closest applicable variant for this setup: perp funding rate = implicit spread between the perpetual and a synthetic spot position. See the [historical findings](../../archive/wiki-history/learnings-archive.md) H4 for prior state — DEX carry on Drift has empirical Sharpe 23.55 (Zhivkov 2025), but ~60% of apparent edge is eaten by costs at threshold <20 bps. Hyperliquid-specific threshold and fee structure not yet empirically tested; funding-rate data collector not yet built. ETH/BTC or SOL/BTC cointegration spread is a separate untested variant at this setup's 1h/4h resolution.
 
 ---
 
@@ -320,7 +320,7 @@ size = base_size * min(abs(z_t) / spike_threshold, max_size_multiple)
 - For equities: short-side spikes may require borrows that are unavailable at the moment of the spike
 
 **Backtester notes:**
-> Open hypothesis in `wiki/learnings-archive.md` H4. SOL/USDC:USDC and ETH/USDC:USDC data are available (1h and 4h Feather files exist). Not yet backtested. The weekly paper search has not yet found strong intraday mean-reversion evidence for crypto at 1h–4h; the mechanism (retail overreaction) likely exists but horizon calibration is open. Candidate first test: z-score spike filter on SOL 1h returns, threshold 2.5σ, exit at mean reversion to 0, stop at 1.5σ beyond entry.
+> Historical hypothesis H4 in the [wiki archive](../../archive/wiki-history/learnings-archive.md). SOL/USDC:USDC and ETH/USDC:USDC data are available (1h and 4h Feather files exist). Not yet backtested. The weekly paper search has not yet found strong intraday mean-reversion evidence for crypto at 1h–4h; the mechanism (retail overreaction) likely exists but horizon calibration is open. Candidate first test: z-score spike filter on SOL 1h returns, threshold 2.5σ, exit at mean reversion to 0, stop at 1.5σ beyond entry.
 
 ---
 
@@ -543,7 +543,7 @@ if net_spread > min_edge:
 - For equities cross-listed arb: requires DMA on both markets; not accessible at retail in most jurisdictions
 
 **Backtester notes:**
-> Closest applicable variant: CEX→Hyperliquid funding-rate lead-lag (H6 in `wiki/learnings-archive.md`). Zhivkov (2026) shows Granger causality runs CEX→DEX for funding rates, lag measured in minutes. At 1h data this lag may be collapsed. Requires Binance funding-rate data at 15m or 5m to test; not yet implemented. See `wiki/learnings-archive.md` H6 for current state.
+> Closest applicable variant: CEX→Hyperliquid funding-rate lead-lag (H6 in the [historical findings](../../archive/wiki-history/learnings-archive.md)). Zhivkov (2026) shows Granger causality runs CEX→DEX for funding rates, lag measured in minutes. At 1h data this lag may be collapsed. Requires Binance funding-rate data at 15m or 5m to test; not yet implemented.
 
 ---
 
@@ -554,10 +554,10 @@ These apply universally and should be modelled explicitly in the backtester:
 | Failure mode | Description | Mitigation | Project status |
 |---|---|---|---|
 | **Overfitting** | Parameters tuned to historical noise | Walk-forward validation; out-of-sample testing | Open — no walk-forward yet |
-| **Transaction cost blindness** | Ignoring fees, spread, and slippage | Model fees explicitly; use conservative slippage estimates | **Active gap** — zero fees in all runs; see `wiki/learnings-archive.md` Scoring section |
+| **Transaction cost blindness** | Ignoring fees, spread, and slippage | Model fees explicitly; use conservative slippage estimates | **Active gap** — zero fees in all runs; see the historical findings archive |
 | **Lookahead bias** | Using future data in signal computation | Strict timestamp discipline in backtester | Managed by `startup_candle_count` in all strategies |
 | **Survivorship bias** | Backtesting only assets that still exist | Include delisted assets in equity universe | Not applicable (single-asset perp on live exchange) |
-| **Regime change** | Strategy trained in one vol/trend regime fails in another | Test across multiple historical regimes | Addressed by H7 requirement — see `wiki/learnings-archive.md` H5 |
+| **Regime change** | Strategy trained in one vol/trend regime fails in another | Test across multiple historical regimes | Use [Stress-Test a Strategy Across Regimes](../guides/stress-test-across-regimes.md) |
 | **Capacity constraints** | Strategy is profitable at small size but not at scale | Test with realistic order sizes; model market impact | Deferred — single-asset, small size |
 | **Correlation in live markets** | Multiple strategies with hidden shared risk factor | Monitor pairwise strategy correlation; cap shared exposure | Deferred — single strategy in live use |
 
@@ -565,10 +565,10 @@ These apply universally and should be modelled explicitly in the backtester:
 
 ## Suggested annotation protocol (adapted for this project)
 
-1. **On first ingest (done 2026-04-30):** file moved to `analysis/reports/reference/`, linked from `wiki/_index.md`. Backtester notes sections for #3, #4, #7 annotated with current project state.
+1. **On first ingest (done 2026-04-30):** file originated in the retired wiki reference tree. Backtester notes sections for #3, #4, #7 are annotated with project state.
 2. **After each backtest:** if the result is relevant to an archetype, add a one-line pointer to the relevant `analysis/reports/*.md` file in that archetype's Backtester notes. Do not restate metrics — they live in the results file.
 3. **New archetypes:** when a new strategy type is identified from research, add it in the same schema format.
-4. **Do not duplicate:** findings live in `analysis/reports/` and `wiki/learnings-archive.md`. This file stays as a stable reference.
+4. **Do not duplicate:** dated findings live with the owning experiment or in the wiki archive. This file stays as a stable reference.
 
 ---
 *Generated from IMC Prosperity P1–P3 podium writeups. Generalised for equities and crypto spot. Not financial advice.*

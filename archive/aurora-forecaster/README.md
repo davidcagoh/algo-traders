@@ -4,7 +4,7 @@ Forecasting-archetype experiment, separate from `freqtrade-experiment/`
 because it isn't a Freqtrade strategy: [DecisionIntelligence/Aurora](https://huggingface.co/DecisionIntelligence/Aurora)
 ([arXiv:2509.22295](https://arxiv.org/abs/2509.22295)) is a pretrained
 multimodal (time series + text + image) generative forecasting foundation
-model, not a rule-based signal on OHLCV. See `wiki/concepts/strategy-archetypes.md`
+model, not a rule-based signal on OHLCV. See `docs/reference/strategy-archetypes.md`
 for why this doesn't fit any existing archetype — everything else in this repo
 trades a current mispricing back toward an anchor; Aurora predicts forward
 returns directly.
@@ -78,7 +78,7 @@ file.
 (per-config summary stats, all-pairs Diebold-Mariano, markdown report) with
 zero aurora-specific types — the literal promotion candidate for
 `time-series/forecast_eval/` once a second project needs stream ablation
-(see `wiki/decisions-archive.md`'s eval-package-boundary decision,
+(see `archive/wiki-history/decisions-archive.md`'s eval-package-boundary decision,
 2026-08-08).
 
 `scripts/run_ablation.py` builds the report across every `STANDARD_CONFIGS`
@@ -159,7 +159,7 @@ pointing this at the illiquid book.
 ## Data sources
 
 - **Price:** `aurora_forecaster/data/price.py` — `fetch_btc_ohlcv` (ccxt/Binance,
-  per `wiki/concepts/data-sourcing.md`'s default order) and `fetch_spy_ohlcv`
+  per `docs/guides/source-market-data.md`'s default order) and `fetch_spy_ohlcv`
   (yfinance). Both confirmed working against real endpoints 2026-08-06.
 - **Text — GDELT** (`aurora_forecaster/data/text_gdelt.py`): free, no API
   key, global news/event database. Domain-matches Aurora's pretraining style.

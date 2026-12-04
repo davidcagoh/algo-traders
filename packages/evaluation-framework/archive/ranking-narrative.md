@@ -105,7 +105,7 @@ So now the frontier has five points instead of two. The conjunction-family strat
 
 Which means the frontier never collapsed. **It got finer.**
 
-![Pareto chart](../../projects/freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/pareto.png)
+![Pareto chart](../../../projects/freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/pareto.png)
 
 This is the chart. Five strategies on the frontier. Two of them pass the kill rule (Sma and V2); three don't. There is no single dominant point. There is a curve, and picking where on the curve you want to live is a real two-axis choice: *how aggressively do I bet on bulls*, and *do I intend to actually trade this thing live*.
 

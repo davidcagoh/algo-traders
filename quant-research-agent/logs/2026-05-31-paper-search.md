@@ -6,7 +6,7 @@ May 17–31, 2026 (two weeks since last search on 2026-05-24).
 ## Summary
 Three parallel searches across arXiv (q-fin.PM/TR/ST/RM), SSRN, and Google Scholar found **no new papers in the May 17–31 window** that matched all qualifying criteria for any of the three open priorities. The specific niches searched are sparsely covered in the published literature broadly; a 2-week window compounds this.
 
-Three papers from earlier in 2026 or 2025 were identified as genuine wiki indexing gaps and added this session.
+Three papers from earlier in 2026 or 2025 were identified as genuine literature-indexing gaps and added this session.
 
 ---
 
@@ -25,7 +25,7 @@ Three papers from earlier in 2026 or 2025 were identified as genuine wiki indexi
 
 **Near-miss (arXiv:2605.05089, May 6, 2026):** "Dynamic Collateral Control for Permissionless Spot Perpetual Basis Trading" models carry-loss vs. rebalancing-cost tradeoff as a stochastic control boundary for BTC/ETH/LINK/DOGE. Adjacent to P1 in spirit but is about collateral sizing (not signal entry), no Calmar/Sharpe reported, and falls just outside the 2-week window. Could be indexed in a future pass if the collateral sizing angle becomes relevant.
 
-**Gap added to wiki:** `crypto-carry-regime-decomposition-2026.md` (Management Science 2026, BIS WP 1087) — Schmeling, Schrimpf, Todorov document naive CEX carry degradation (Sharpe 6.45 → negative in 2025). Not a basis-gated paper, but the regime decomposition cross-validates our C1 kill and confirms DEX-only strategy direction.
+**Gap added to literature:** `crypto-carry-regime-decomposition-2026.md` (Management Science 2026, BIS WP 1087) — Schmeling, Schrimpf, Todorov document naive CEX carry degradation (Sharpe 6.45 → negative in 2025). Not a basis-gated paper, but the regime decomposition cross-validates our C1 kill and confirms DEX-only strategy direction.
 
 ---
 
@@ -60,7 +60,7 @@ Three papers from earlier in 2026 or 2025 were identified as genuine wiki indexi
 
 **Near-miss (arXiv:2506.05764):** "Exploring Microstructural Dynamics in Crypto LOBs, Bybit" — 100ms–multi-second LOB snapshots. Excluded per the existing "Do NOT search for minute-level OFI" rule.
 
-**Gaps added to wiki:**
+**Gaps added to literature:**
 - `on-chain-flows-hourly-bitcoin-return-2024.md` (arXiv:2411.06327, Nov 2024) — USDT exchange inflow → BTC 1h returns at 1h frequency (strongest horizon). Confirms hourly flow aggregation retains predictive power but via stablecoin inflow channel, not OHLCV-derived NBV.
 - `order-flow-cross-sectional-crypto-returns-2026.md` (SSRN 5020002, JFM Jan 2026) — Daily FX-adjusted OFI → cross-sectional crypto returns, Sharpe 3.63 out-of-sample. Sets the daily-frequency lower bound; 1h single-asset is still open.
 

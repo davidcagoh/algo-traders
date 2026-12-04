@@ -19,7 +19,7 @@ The active crypto candidate is produced by `../research/`:
 `HmmSmaSlopeV2` is on a venue (Hyperliquid) that anyone with a wallet can
 reach, but it has not cleared DSR. The parked SGX/IDX/HSI implementation was
 removed during cleanup; only its dated result records remain in
-`../../wiki/artifacts/equity-trend-vol/results/`. New crypto candidates must still pre-register
+`../../archive/equity-trend-vol/results/`. New crypto candidates must still pre-register
 pass/fail criteria before execution.
 
 ## Layout
@@ -35,12 +35,16 @@ execution/
 ## Promotion rule
 
 Execution evidence stays in `records/`. Reusable operational patterns are
-distilled into `../../wiki/`; cross-project findings go to
-`../../wiki/learnings-archive.md`.
+kept in [`LIVE_OPERATIONS.md`](LIVE_OPERATIONS.md). Dated findings stay in the
+owning experiment or [`../../../archive/wiki-history/`](../../../archive/wiki-history/).
 
 ## Pre-registration discipline
 
-The crypto experiment follows the methodology from `../../wiki/concepts/kill-criteria.md` and `../../wiki/concepts/cv-and-deflation.md`. Concretely:
+The crypto experiment follows
+[`pre-register-strategy-kill-criteria.md`](../../../docs/guides/pre-register-strategy-kill-criteria.md)
+and
+[`validate-strategy-results.md`](../../../evaluation-framework/docs/validate-strategy-results.md).
+Concretely:
 
 1. Write the dated gate file in `records/decisions/` first.
 2. Implement the strategy.

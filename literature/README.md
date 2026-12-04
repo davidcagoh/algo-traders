@@ -10,11 +10,11 @@ Shared primary material that crosses project boundaries.
 - [`strategy-evaluation/`](strategy-evaluation/) contains reusable evaluation
   methods, empirical audits, foundational inference, and surveys.
 - [`ai-methods/`](ai-methods/) contains reusable agent and machine-learning
-  methods referenced by the wiki.
+  methods referenced by project documentation.
 
 The [`../quant-research-agent/`](../quant-research-agent/) automates discovery
 and maintenance but does not own source material. Durable synthesis belongs in
-[`../wiki/`](../wiki/) after review.
+[`../docs/`](../docs/) after review.
 
 Recurring searches are configured in [`search-config.yml`](search-config.yml)
 and recorded in [`search-log.md`](search-log.md).

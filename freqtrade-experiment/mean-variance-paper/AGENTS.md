@@ -28,7 +28,8 @@ completed Hyperliquid/Freqtrade experiment.
 - `app/`, `lib/`, and `local_dashboard.py` — Vercel and local paper monitors.
 - `../hmm-slope-experiment/research/data/` and `../hmm-slope-experiment/research/.venv/` — shared market data and Freqtrade environment.
 - `../../evaluation-framework/evaluation/` — reusable evaluation package.
-- `../../wiki/` — shared H3L knowledge base; reusable methodology lives in `concepts/`.
+- `../../docs/` — cross-project procedures and reference material.
+- `bd` — durable tasks, blockers, and handoffs.
 - `../../quant-research-agent/` — paper-search automation; indexed sources and notes live in `../../literature/`.
 
 **Project state:** Read `README.md`, `LEARNINGS.md`, and `../hmm-slope-experiment/EXPERIMENT.md`. Do not duplicate status here.
@@ -41,7 +42,9 @@ completed Hyperliquid/Freqtrade experiment.
 
 **Data sourcing:** Freqtrade's `download-data` is disabled for Hyperliquid (`ohlcv_has_history=False`). Shared data is maintained by `../hmm-slope-experiment/research/scripts/download_hyperliquid.py`; the API hard cap is 5000 candles per pair/timeframe.
 
-Use the **wiki** skill (`/wiki`) to add papers, decisions, or experiment results as they come up.
+Use Beads for mutable work and the owning project record for dated experiment
+evidence. Add reusable procedure to `../../docs/` only when it can be followed
+without the current session context.
 
 ---
 
@@ -50,7 +53,7 @@ Use the **wiki** skill (`/wiki`) to add papers, decisions, or experiment results
 At the start of every session, automatically run these four steps and report a brief status — no need to ask first:
 
 1. **Sync:** `git pull origin main`.
-2. **Read state:** read `README.md`, `LEARNINGS.md`, `../hmm-slope-experiment/EXPERIMENT.md`, and `../../wiki/open-threads.md`.
+2. **Read state:** read `README.md`, `LEARNINGS.md`, `../hmm-slope-experiment/EXPERIMENT.md`, and the active Beads issues.
 3. **Run baseline when relevant:** `../hmm-slope-experiment/research/.venv/bin/python analysis/run_portfolio_baselines.py`; report Calmar, Sharpe, MDD, exposure, breadth, and turnover together.
 4. **Report:** state changes, evaluation result, and the next decision-changing task.
 

@@ -42,4 +42,4 @@ Status of artifacts referenced in the bibliography: every `result_*` key in
 `../../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/`. These are the per-experiment evidence the
 paper cites.
 
-See [`../STATUS.md`](../STATUS.md) before changing the manuscript's claims.
+See [`../../../STATUS.md`](../../../STATUS.md) before changing the manuscript's claims.

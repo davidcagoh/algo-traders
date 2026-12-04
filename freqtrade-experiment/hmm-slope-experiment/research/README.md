@@ -63,7 +63,11 @@ Each row is a single strategy's *shape*, not its *score*. The shape changes whic
 - **HmmRegime4Rolling-multi** captures bulls aggressively at the cost of structural bear exposure.
 - The three middle conjunctions trace a continuous tradeoff between the two endpoints, parameterised by the slope-sizing exponent (binary → sqrt → linear).
 
-Full per-strategy detail is in [analysis/reports/](analysis/reports/). The cross-cutting verdicts are in [../../../wiki/learnings-archive.md](../../../wiki/learnings-archive.md). The principled writeup of the framework above is the paper PDF linked at the top of this README.
+Full per-strategy detail is in [analysis/reports/](analysis/reports/). The
+historical cross-cutting verdicts are in
+[the wiki archive](../../../archive/wiki-history/learnings-archive.md). The
+principled writeup of the framework above is the paper PDF linked at the top of
+this README.
 
 ---
 
@@ -79,7 +83,9 @@ Full per-strategy detail is in [analysis/reports/](analysis/reports/). The cross
 
 ## Reproduce
 
-Setup, environment, and full backtest commands: [../../../wiki/_index.md → Setup](../../../wiki/_index.md#setup-first-run-on-this-machine).
+Setup, environment, and full backtest commands: read the repository
+[`README.md`](../../../README.md), [`backtest_guide.md`](../../../backtest_guide.md),
+and the project [`EXPERIMENT.md`](../EXPERIMENT.md).
 
 Key artefact regeneration:
 
@@ -104,12 +110,13 @@ The chart and DSR tables read directly from `analysis/backtests/*.zip`. Freqtrad
 | `analysis/backtests/` | Backtest archives (zipped JSON + equity feathers) |
 | `scripts/` | Data downloads, cointegration preflight, and baseline entrypoint |
 | `analysis/` | Experiment-specific evaluation drivers and reporting |
-| `../../../wiki/` | Cross-cutting documentation and shared knowledge |
+| `../../../docs/` | Cross-cutting procedures and reference material |
 | `analysis/reports/` | Experiment-specific result cards, decisions, tables, and generated assets |
 | `.venv/` | Local, ignored Freqtrade environment created on demand |
 
 The dated files in `analysis/reports/` are the canonical experiment record.
-The root wiki holds only cross-cutting knowledge. This README is a snapshot.
+The root docs hold only reusable procedure and reference material. This README
+is a snapshot.
 
 ## Sealed forward window
 

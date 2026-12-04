@@ -137,5 +137,5 @@ The same review cadence applies to any future strategy admitted via the portfoli
 - **Companion (methodology):** `2026-05-16-decision-005-evaluation-and-diversity-plan.md` §7 — pre-registers MDB-eq/rp/mv, the robust flag, and the common-window basis.
 - **Companion (operationalisation):** `methodology/correlation-and-mdb.md` — loader assumptions and the eq/rp/mv definitions.
 - **Trigger:** `2026-05-16-decision-010-paper-plan-deferred.md` item #3 of the prerequisite list — this decision was the named blocker.
-- **Upstream methodology:** [`../../../../../wiki/concepts/kill-criteria.md`](../../../../../wiki/concepts/kill-criteria.md) (meta-wiki, 2026-05-16) — the "revise-vs-kill review" section and the "portfolio-justified breach" exception name this decision as the canonical specification of the portfolio-aware rule.
+- **Upstream methodology:** [`docs/guides/pre-register-strategy-kill-criteria.md`](../../../../../docs/guides/pre-register-strategy-kill-criteria.md) — the "revise-vs-kill review" section and the "portfolio-justified breach" exception name this decision as the canonical specification of the portfolio-aware rule.
 - **Leaderboard footnote** `_index.md` ⁸ — currently records the open status; should be updated to point here for the codified rule, and footnote ¹⁵ (X2) should be updated to reflect §6's "X2 does not pass" verdict.

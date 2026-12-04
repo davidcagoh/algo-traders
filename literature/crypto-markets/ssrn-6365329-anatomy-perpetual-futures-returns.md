@@ -41,7 +41,7 @@ Sample period and universe: multi-coin crypto perpetual futures (major CEX, like
 
 **Actionable idea 2 — Momentum as carry continuation.** Momentum predictors surviving cross-sectional tests suggests that funding-rate direction persistence is real. Aligns with Inan 2025 (SSRN 5576424) DAR predictability. Validates using a momentum gate (funding rising vs. falling) to decide hold-vs-exit on an open carry position.
 
-**Actionable idea 3 — Liquidity as carry risk filter.** Spread and depth predictors suggest high-spread / shallow-book environments predict lower carry returns. Actionable as a filter: if Hyperliquid L2 book shows wide spread → reduce carry size (the liquidity-filter question formerly tracked in the shared wiki).
+**Actionable idea 3 — Liquidity as carry risk filter.** Spread and depth predictors suggest high-spread / shallow-book environments predict lower carry returns. Actionable as a filter: if Hyperliquid L2 book shows wide spread → reduce carry size (the liquidity-filter question is deferred until a paper-execution candidate exists).
 
 **Code sketch:**
 ```python

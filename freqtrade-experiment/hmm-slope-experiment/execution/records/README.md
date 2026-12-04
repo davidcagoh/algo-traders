@@ -11,4 +11,4 @@ paper run.
 - `results/2026-08-05-hl-paper-shutdown.md` — clean shutdown record.
 
 The experiment-level verdict belongs in `../../EXPERIMENT.md`. Reusable
-operational lessons are distilled into the root `wiki/`.
+operational lessons are in [`../LIVE_OPERATIONS.md`](../LIVE_OPERATIONS.md).

@@ -31,9 +31,9 @@ Non-homogeneous Hidden Markov Models (NH-HMMs) with Bayesian estimation outperfo
 ---
 
 ## Relevance to this project
-This paper gives us crypto-specific empirical validation for the HMM approach we're already considering (the wiki's open hypothesis H5 asks whether any HMM specification fixes the `TrendFilter200` whipsaw problem). Key takeaways:
+This paper gives us crypto-specific empirical validation for the HMM approach we're already considering (historical hypothesis H5 asks whether any HMM specification fixes the `TrendFilter200` whipsaw problem). Key takeaways:
 
-1. **Use 4 states, not 2.** The wiki considered a 2-state Gaussian HMM (bull/bear); the paper finds 4 states is optimal on Bitcoin — likely low-vol bull, high-vol bull, low-vol bear, high-vol bear (or calm). This extra granularity lets you be flat in high-volatility bear (whipsaw zone) while staying long in calm bull.
+1. **Use 4 states, not 2.** Prior research considered a 2-state Gaussian HMM (bull/bear); the paper finds 4 states is optimal on Bitcoin — likely low-vol bull, high-vol bull, low-vol bear, high-vol bear (or calm). This extra granularity lets you be flat in high-volatility bear (whipsaw zone) while staying long in calm bull.
 
 2. **Non-homogeneous transitions matter.** Static transition matrices miss the clustering of regime shifts. Incorporating even one covariate (e.g. 24h realised volatility as a covariate to the transition equation) would let the model adjust how "sticky" regimes are based on current market conditions.
 

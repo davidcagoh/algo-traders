@@ -8,7 +8,7 @@ This is the original Hyperliquid crypto-perpetuals experiment, centered on the
 | Research | `research/` | Data, strategy variants, backtests, validation, selection |
 | Execution | `execution/` and `execution/ops/` | Freqtrade configuration, Docker, and VPS deployment |
 | Monitoring | `monitoring/` and `execution/ops/healthcheck.sh` | Read-only tape, liveness, and operator alerts |
-| Evaluation | `../../evaluation-framework/evaluation/`, `research/analysis/`, `../../wiki/` | Shared metrics, experiment adapters, reports, and cross-cutting records |
+| Evaluation | `../../evaluation-framework/evaluation/`, `research/analysis/`, `../../docs/` | Shared metrics, experiment adapters, reports, and cross-cutting procedures |
 
 The active strategy is `HmmSmaSlopeV2`, a long-only Hyperliquid perpetuals
 strategy imported from `research/strategies/`.
@@ -51,6 +51,6 @@ was stopped cleanly on 2026-08-05; its database and logs were retained.
 ## Scope boundary
 
 The SGX/IDX/HSI `trend_vol` source was removed as unrelated parked code. Its
-dated results remain in `../../wiki/artifacts/equity-trend-vol/results/` as historical evidence. The
+dated results remain in `../../archive/equity-trend-vol/results/` as historical evidence. The
 Freqtrade source checkout is not retained; recreate a local environment from
 the official distribution only if another backtest is needed.

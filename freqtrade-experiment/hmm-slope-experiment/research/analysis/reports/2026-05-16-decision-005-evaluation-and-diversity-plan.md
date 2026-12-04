@@ -56,7 +56,7 @@
 **Exit criteria.**
 - Heatmap rendered, embedded in `README.md` alongside Pareto chart.
 - Each leaderboard row shows `corr_to_book` and `MDB`.
-- `../../../../../wiki/concepts/correlation-and-mdb.md` (~80 lines) documents loader assumptions, citing `multi-objective-search.md`'s OOS-stability objective as theoretical precedent.
+- [`evaluate-portfolio-diversification.md`](../../../../../evaluation-framework/docs/evaluate-portfolio-diversification.md) documents loader assumptions, citing the multi-objective search design's OOS-stability objective as theoretical precedent.
 
 **Dependencies.** A1's shared loader. **Risk.** Medium. The 0-fill-on-flat-day choice pulls correlations toward zero by construction. Document alternative (NaN + pairwise-complete) and pick one explicitly.
 
@@ -230,8 +230,8 @@ Implementation touchpoints:
 - `../_index.md:55-66` — leaderboard column additions (Ulcer, MDB)
 - `analysis/reports/_template.md:15-27` — add Layer-5 sub-table
 - `analysis/reports/2026-05-10-decision-004-kill-criteria-sma-regime-180.md` — template for kill-criteria pre-registration
-- `../../../../../wiki/concepts/multi-objective-search.md:31-43` — Pareto-objectives rationale
-- `../../../../../wiki/concepts/cv-and-deflation.md:44-69` — DSR/PBO/held-out gate
+- [`multi-objective-search-design.md`](../../../../../docs/reference/multi-objective-search-design.md) — Pareto-objectives rationale
+- [`validate-strategy-results.md`](../../../../../evaluation-framework/docs/validate-strategy-results.md) — DSR/PBO/held-out gate
 
 New files this plan creates:
 - `analysis/eval_layers.py`
@@ -239,7 +239,7 @@ New files this plan creates:
 - `strategies/PairsZScore.py`
 - `strategies/CrossSectionalMomentum.py`
 - `strategies/FundingExtremeMR.py`
-- `../../../../../wiki/concepts/correlation-and-mdb.md`
+- [`evaluate-portfolio-diversification.md`](../../../../../evaluation-framework/docs/evaluate-portfolio-diversification.md)
 - `analysis/reports/2026-05-16-decision-006-kill-criteria-pairs.md`
 - `analysis/reports/2026-05-16-decision-007-kill-criteria-cross-sectional.md`
 - `analysis/reports/2026-05-16-decision-008-kill-criteria-funding-mr.md`

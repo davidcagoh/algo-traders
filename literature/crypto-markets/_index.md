@@ -55,6 +55,6 @@ and `literature-review` evidence convention.
 
 The source notes predate this unified manifest. Metadata, PDF access, and obvious
 placeholder authors were reconciled on 2026-08-05. Their substantive claims
-remain source-specific analyses, not automatically promoted wiki facts. New
+remain source-specific analyses, not automatically promoted durable claims. New
 scheduled discoveries must arrive as reviewable pull requests before durable
-synthesis is added to the wiki.
+synthesis is added to the owning project or `docs/` after review.

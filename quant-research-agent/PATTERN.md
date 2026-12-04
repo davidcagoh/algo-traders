@@ -1,13 +1,13 @@
 # Autonomous Quant Research Loop — Pattern Notes
 
-Observed across two independent projects (`feishu-competition/` and the project
+Observed across two independent projects (`archive/feishu-competition/` and the project
 now at `freqtrade-experiment/hmm-slope-experiment/`) using research agents and
 scheduled tasks. Both were quant-trading tasks and converged on the same
 structural pattern without being designed together.
 
 The project details below are historical May 2026 snapshots, not claims about
-current deployment state. The current reusable implementation is the root H3L
-`wiki/`, this `quant-research-agent/`, and
+current deployment state. The current reusable implementation is the root
+`docs/`, Beads task tracking, this `quant-research-agent/`, and
 `.github/workflows/paper-search.yml`.
 
 ---
@@ -24,7 +24,7 @@ May 28 2026, submission deadline June 1 2026). Score formula:
 
 **What the agent did autonomously:**
 - Indexed 20 academic papers; their retained source notes belong under root `literature/`
-- Built 7 concept articles (`wiki/concepts/`) and 6 course articles (`wiki/course/`)
+- Built 7 concept articles and 6 course articles
 - Catalogued 31 signal ideas; implemented 24 of them in `signals/`
 - Built a full competition-mechanics backtester (`eval/backtest.py`) with T+1, lot-size, costs
 - Ran parameter sweeps (N, threshold, window, weighting) and documented all results
@@ -212,11 +212,10 @@ proposals are reviewed before merge.
 
 ```
 workspace/
-  wiki/                        # Cross-project H3L state and durable concepts
-    _index.md
-    open-threads.md
-    session-log.md
-    concepts/
+  docs/                        # Procedures and durable reference material
+    README.md
+    guides/
+    reference/
   literature/                  # Sources, notes, indexes, and search history
     _index.md
     search-config.yml
@@ -244,11 +243,10 @@ workspace/
 ```
 
 **Key project-instruction rules:**
-1. Session Start Routine: git pull → read wiki → run baseline eval → report status
-2. Read the project record and shared open threads before substantive work; update them
-   when facts change
+1. Session Start Routine: git pull → read Beads and project record → run baseline eval → report status
+2. Put mutable work in Beads and durable procedures in the owning documentation
 3. Add a result card in the owning experiment's `analysis/reports/` before updating the leaderboard
-4. Update `learnings.md` "Ruled Out" whenever a direction is closed — include the mechanism
+4. Record a ruled-out direction with its mechanism in the owning experiment or archive
 
 **Key project-learning structure:**
 - Confirmed Facts (infrastructure, data, scoring discoveries)

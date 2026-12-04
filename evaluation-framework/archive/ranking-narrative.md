@@ -55,7 +55,7 @@ I tested all five strategies on a **6-month bear window** in 2025-11 → 2026-05
 | HmmCarry (6 coins) | **−19.6%** | ~28% | 23.9% |
 | FundingCarry (6 coins) | **−30.2%** | 10.6% | 42.1% |
 
-My conclusion, written into the project wiki: *"Funding-rate carry fails catastrophically. The HMM family is bear-blind. The conjunction is anti-complementary. Only SmaRegime180 survives."*
+My conclusion, recorded in the historical findings archive: *"Funding-rate carry fails catastrophically. The HMM family is bear-blind. The conjunction is anti-complementary. Only SmaRegime180 survives."*
 
 This was wrong. Not in the metrics — those numbers are real. Wrong in the **claim those numbers supported**.
 

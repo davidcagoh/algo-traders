@@ -17,7 +17,7 @@ its strategy, config, analysis, results, agent instructions, and paper monitors.
 ## Contents
 
 - [learnings.md](learnings.md) — confirmed facts, open hypotheses, ruled-out directions, search priorities
-- [strategy-taxonomy.md](strategy-taxonomy.md) — project-specific family map. Shared archetypes live in [`wiki/concepts/strategy-archetypes.md`](../../../wiki/concepts/strategy-archetypes.md).
+- [strategy-taxonomy.md](strategy-taxonomy.md) — project-specific family map. Shared archetypes live in [`docs/reference/strategy-archetypes.md`](../../../docs/reference/strategy-archetypes.md).
 - `analysis/` — experiment-specific evaluation drivers.
 - `analysis/reports/` — dated decisions, result cards, JSON tables, and generated charts.
 - `configs/` — Freqtrade and portfolio-universe configurations.
@@ -130,7 +130,7 @@ Sort: **Calmar descending**. Highlighted = top candidates by family.
 
 ¹⁰ **Superseded by footnote ²⁰ on 2026-05-16.** Original note: FundingCarry 5-coin survives on Binance common window where it died on Hyperliquid bear (−30.16% → +2.13%); funding parquet only covered 2022-11 → 2025-02 of the 5.5y window, so most of the period the strategy was flat. Updated: full-window re-run gives +32.44% return / Calmar 1.93 / MDD 15.65% — real edge, but MDD kills it.
 
-¹¹ **Robust** = MDB > 0 under all three weighting schemes (eq, rp, mv). See `../../../../../wiki/concepts/correlation-and-mdb.md`. Strategies marked YES are robustly portfolio-additive vs the current book (T3 alone).
+¹¹ **Robust** = MDB > 0 under all three weighting schemes (eq, rp, mv). See [`evaluate-portfolio-diversification.md`](../../../evaluation-framework/docs/evaluate-portfolio-diversification.md). Strategies marked YES are robustly portfolio-additive vs the current book (T3 alone).
 
 ¹² R∧T1/V2/V3 collapse to one effective strategy under correlation: pairwise Pearson 0.98-1.00, Spearman 0.96-0.97. V2 chosen as ★ representative (best Calmar/MDD pair); V1/V3 demoted to ▲ research-frontier. Use V2 in any combined book.
 

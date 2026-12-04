@@ -8,9 +8,10 @@ Reusable workflow material for an autonomous quantitative-research loop.
 - [`../literature/search-config.yml`](../literature/search-config.yml) defines
   independent search threads, budgets, exclusions, and bounded keyword refinement.
 
-The agent reads shared state from `../wiki/`, then writes PDFs, paper notes,
-indexes, and search history under `../literature/`. It does not own literature,
-experiment results, publication manuscripts, or durable wiki claims.
+The agent reads active work from Beads and procedures from `../docs/`, then
+writes PDFs, paper notes, indexes, and search history under `../literature/`.
+It does not own literature, experiment results, publication manuscripts, or
+durable procedural documentation.
 
 The workflow uses the official OpenAI Codex Action, opens a pull request for
 review. Each enabled thread is searched on every run; new notes remain drafts

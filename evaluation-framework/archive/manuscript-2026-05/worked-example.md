@@ -5,7 +5,7 @@
 **Substrate:** Freqtrade, USDT-margined futures, `--fee 0.00035` (Hyperliquid taker, applied uniformly for cross-strategy comparison)
 **Sister docs:** `../freqtrade-experiment/hmm-slope-experiment/research/_index.md` (leaderboard), `../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/2026-05-16-decision-005-evaluation-and-diversity-plan.md` (methodology spine), `../freqtrade-experiment/hmm-slope-experiment/research/learnings.md` (cumulative log).
 
-This document replaces [`archive/ranking-narrative.md`](archive/ranking-narrative.md). The earlier writeup was a narrative log of strategy discoveries; this is a principled study of a candidate book under a layered evaluation framework.
+This document replaces [`archive/ranking-narrative.md`](../ranking-narrative.md). The earlier writeup was a narrative log of strategy discoveries; this is a principled study of a candidate book under a layered evaluation framework.
 
 ---
 
@@ -68,7 +68,7 @@ We compute MDB under three weighting schemes:
 
 A strategy is *robustly* diversifying iff MDB > 0 under all three. This catches the case where a strategy is "additive" under one weighting only because of weighting artifacts.
 
-Full methodology: `wiki/concepts/correlation-and-mdb.md`.
+Full methodology: [Evaluate Portfolio Diversification](../../docs/evaluate-portfolio-diversification.md).
 
 ---
 
@@ -153,7 +153,7 @@ Three of these (T1, T2, R2x) have *robust positive* MDB but are not promoted to 
 
 The earlier writeup presented a single (bull-return, bear-MDD) scatter. The current frame is three panels, each projecting strategies into a different evaluation space.
 
-![Pareto chart](../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/pareto.png)
+![Pareto chart](../../../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/pareto.png)
 
 - **Panel 1 — Risk-adjusted return.** Calmar (y) vs MDD% (x). Upper-left is best. The K1=5.5% threshold is the red line. T3 sits at the absolute upper-left (high Calmar, low MDD); R∧T2/V3/V1 sit further right with much higher Calmar.
 - **Panel 2 — Tail / path shape.** Martin ratio (y) vs Ulcer (x). Upper-left is best. T3 again wins on path-quality; R∧T variants are decent but not as tight. R2/R2x/C1/F1 are clustered in the lower-right (high ulcer, low Martin) — the "killed" quadrant.
@@ -161,7 +161,7 @@ The earlier writeup presented a single (bull-return, bear-MDD) scatter. The curr
 
 Panels 1 and 2 are the *standalone* evaluation. Panel 3 is the *portfolio* evaluation. A strategy can be dominated on panel 1 but not on panel 3 — that is the principled justification for keeping R∧T variants on the frontier despite their MDD being worse than T3's.
 
-![Correlation matrix](../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/correlation_matrix.png)
+![Correlation matrix](../../../freqtrade-experiment/hmm-slope-experiment/research/analysis/reports/correlation_matrix.png)
 
 The correlation heatmap shows three structural facts:
 1. The diagonal block R∧T1↔R∧T2↔R∧T3 (Pearson 0.96-1.00) — three variants are one strategy.

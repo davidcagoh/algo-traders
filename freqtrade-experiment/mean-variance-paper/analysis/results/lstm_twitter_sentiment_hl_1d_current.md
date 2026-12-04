@@ -2,7 +2,7 @@
 
 Daily Hyperliquid OHLCV plus Santiment `sentiment_weighted_twitter_1d`.
 
-Charts: [diagnostics](../assets/lstm_twitter_sentiment_diagnostics_current.png), [per-coin returns](../assets/lstm_twitter_sentiment_per_coin_current.png), [VVV/XPL focus](../assets/lstm_twitter_sentiment_vvv_xpl_current.png).
+Charts: [diagnostics](lstm_twitter_sentiment_diagnostics_current.png), [per-coin returns](lstm_twitter_sentiment_per_coin_current.png), [VVV/XPL focus](lstm_twitter_sentiment_vvv_xpl_current.png).
 
 ## Aggregate
 

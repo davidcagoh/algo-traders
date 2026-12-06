@@ -60,7 +60,7 @@ jobs:
       - name: Validate literature changes
         if: ${{ env.HAS_OPENAI_KEY == 'true' }}
         run: |
-          ruby -e 'require "yaml"; YAML.load_file("literature/search-config.yml")'
+          ruby -e 'require "yaml"; require "date"; YAML.safe_load(File.read("literature/search-config.yml"), permitted_classes: [Date], aliases: false)'
           git diff --check
           if test -d literature/crypto-markets/sources || test -d literature/crypto-markets/source-dives; then
             echo "Found a retired crypto-literature subdirectory."

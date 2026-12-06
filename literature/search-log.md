@@ -96,3 +96,72 @@ Exact seed queries
 - `conversational history strategy ideation bias`
 
 Outcome: 25 attempts failed at DNS. Zero candidates screened, rejected, or selected because no records were returned. No PDF retrievals, access records, or keyword changes.
+
+## 2026-12-06 — Scheduled scan retry
+
+- Reconciled PDFs and crypto source notes against all three manifests. Every source file was indexed and all local manifest links resolved.
+- The prior December 6 entry records a blocked attempt. The corpus baseline remains 2026-08-05. This retry prioritized the configured 21-day window, 2026-11-15 through 2026-12-06. The full delta remains pending.
+- `bd prime`, `bd ready`, and `bd where` failed because `bd` was missing. The passive export showed relevant leads for strategy ideation and auditability (`algo-traders-fdq.11`), validation and backtest-to-live reconciliation (`algo-traders-fdq.12`, `algo-traders-fdq.7`), and execution evidence (`algo-traders-fdq.5`). Current issue status could not be verified.
+- Each literal query below was submitted independently to Crossref (`query.bibliographic=QUERY`, publication dates 2026-11-15 through 2026-12-06, 10 rows), arXiv (`all:(QUERY) AND submittedDate:[202611150000 TO 202612062359]`, 10 results), SSRN (`term=QUERY`), Google Scholar (`q=QUERY`, `as_ylo=2026`), and Google publisher discovery (`QUERY (site:sciencedirect.com OR site:springer.com OR site:wiley.com OR site:academic.oup.com) after:2026-11-14 before:2026-12-07`).
+- All 150 search requests failed at DNS before HTTP (curl exit 6). The runner returned `approval request failed` for an escalated Crossref connectivity retry. Results were unavailable across all five routes.
+- Selection budget was two per thread and eight overall. No adaptive terms were configured. Added zero candidate terms because discovery returned no sources and the passive Beads leads could not establish a verified issue-backed refinement.
+
+### `crypto_funding_perps`
+
+- `cryptocurrency perpetual futures funding rate`
+- `crypto carry basis cross-exchange`
+- `perpetual DEX market making`
+- `open interest liquidation cascade`
+- `Hyperliquid liquidity slippage`
+
+Outcome: 25 DNS failures. Candidates screened, rejected, and selected: 0 each. No PDF attempts or access records because no candidate metadata was returned. Keyword additions: 0.
+
+### `crypto_regimes_trend_reversion`
+
+- `cryptocurrency regime detection hidden Markov causal`
+- `crypto trend following out-of-sample`
+- `crypto mean reversion intraday 1h 4h`
+- `regime label stability duration dependence`
+- `cross-asset parameter transfer cryptocurrency`
+
+Outcome: 25 DNS failures. Candidates screened, rejected, and selected: 0 each. No PDF attempts or access records because no candidate metadata was returned. Keyword additions: 0.
+
+### `crypto_microstructure_execution`
+
+- `cryptocurrency order flow imbalance execution costs`
+- `perpetual futures market microstructure maker taker`
+- `crypto slippage market impact latency queue position`
+- `crypto flash crash liquidity stress`
+- `on-chain flow intraday return forecasting`
+
+Outcome: 25 DNS failures. Candidates screened, rejected, and selected: 0 each. No PDF attempts or access records because no candidate metadata was returned. Keyword additions: 0.
+
+### `strategy_evaluation_validation`
+
+- `trading strategy purged walk-forward double out-of-sample`
+- `backtest overfitting multiple testing deflated Sharpe PBO`
+- `dependent bootstrap Sharpe HAC trading panel`
+- `model confidence set strategy selection`
+- `backtest live performance decay regime benchmark`
+
+Outcome: 25 DNS failures. Candidates screened, rejected, and selected: 0 each. No PDF attempts or access records because no candidate metadata was returned. Keyword additions: 0.
+
+### `strategy_evaluation_execution_risk`
+
+- `transaction cost aware trading strategy evaluation`
+- `slippage capacity turnover market impact backtest`
+- `paper trading live trading reconciliation`
+- `evidence audit reproducible quantitative trading`
+- `funding cost perpetual futures backtest`
+
+Outcome: 25 DNS failures. Candidates screened, rejected, and selected: 0 each. No PDF attempts or access records because no candidate metadata was returned. Keyword additions: 0.
+
+### `quant_research_agents`
+
+- `LLM quantitative research agent evaluation`
+- `automated alpha research audit provenance`
+- `agentic backtesting benchmark temporal leakage`
+- `hypothesis generation trading multiple testing`
+- `conversational history strategy ideation bias`
+
+Outcome: 25 DNS failures. Candidates screened, rejected, and selected: 0 each. No PDF attempts or access records because no candidate metadata was returned. Keyword additions: 0.

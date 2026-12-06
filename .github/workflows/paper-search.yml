@@ -55,7 +55,7 @@ jobs:
             policy. Write only under literature/. Do not add durable wiki
             claims. Do not commit or push; the workflow handles the review
             branch and pull request after your edits.
-          codex-args: '["--search"]'
+          codex-args: '["-c", "web_search=\"live\""]'
 
       - name: Validate literature changes
         if: ${{ env.HAS_OPENAI_KEY == 'true' }}

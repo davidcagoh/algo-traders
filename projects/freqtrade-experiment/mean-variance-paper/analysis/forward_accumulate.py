@@ -49,6 +49,7 @@ from forward_state import (  # noqa: E402
     cumulative_metrics,
     load_daily_log,
     load_state,
+    pending_dates,
     save_state,
     write_daily_log,
 )
@@ -153,7 +154,6 @@ def main() -> int:
     price_returns = price_returns[price_returns.index >= REGIME_START]
     funding = load_daily_funding(coins, price_returns.index)
 
-    today_str = price_returns.index[-1].date().isoformat()
     state = load_state(STATE_PATH, coins)
     log_rows = load_daily_log(DAILY_LOG_PATH)
 
@@ -176,23 +176,25 @@ def main() -> int:
         save_state(STATE_PATH, state)
         write_daily_log(DAILY_LOG_PATH, log_rows)
         print(f"backfilled {len(log_rows)} days from today's window into {DAILY_LOG_PATH}")
-    elif state["signed"]["last_date"] == today_str:
-        print(f"already accumulated {today_str}, skipping (N={len(log_rows)})")
-        n_days = len(log_rows)
-        signed_metrics, baseline_metrics = cumulative_metrics(log_rows, coins, REBALANCE_DAYS)
-        print(f"N={n_days} days (DSR binding: {check_dsr_binding(n_days)}, need {DSR_BINDING_N_DAYS})")
-        print(f"sharpe={signed_metrics['sharpe']:.3f} vs baseline={baseline_metrics['sharpe']:.3f}")
-        return 0
     else:
-        state, log_row = advance_one_day(
-            state, coins, price_returns, funding, LOOKBACK, REBALANCE_DAYS,
-            FEE, CAP, GROSS_LIMIT, MEAN_SHRINK, RISK_AVERSION, TURNOVER_PENALTY,
-            SIGNED_METHOD, BASELINE_METHOD,
-        )
-        log_rows.append(log_row)
+        pending = pending_dates(state["signed"]["last_date"], price_returns.index)
+        if len(pending) == 0:
+            print(f"already accumulated {state['signed']['last_date']}, skipping (N={len(log_rows)})")
+            n_days = len(log_rows)
+            signed_metrics, baseline_metrics = cumulative_metrics(log_rows, coins, REBALANCE_DAYS)
+            print(f"N={n_days} days (DSR binding: {check_dsr_binding(n_days)}, need {DSR_BINDING_N_DAYS})")
+            print(f"sharpe={signed_metrics['sharpe']:.3f} vs baseline={baseline_metrics['sharpe']:.3f}")
+            return 0
+        for today in pending:
+            state, log_row = advance_one_day(
+                state, coins, price_returns.loc[:today], funding.loc[:today],
+                LOOKBACK, REBALANCE_DAYS, FEE, CAP, GROSS_LIMIT, MEAN_SHRINK,
+                RISK_AVERSION, TURNOVER_PENALTY, SIGNED_METHOD, BASELINE_METHOD,
+            )
+            log_rows.append(log_row)
         save_state(STATE_PATH, state)
         write_daily_log(DAILY_LOG_PATH, log_rows)
-        print(f"advanced one day → {DAILY_LOG_PATH}")
+        print(f"advanced {len(pending)} day(s) → {DAILY_LOG_PATH}")
 
     signed_metrics, baseline_metrics = cumulative_metrics(log_rows, coins, REBALANCE_DAYS)
     n_days = signed_metrics["days"]

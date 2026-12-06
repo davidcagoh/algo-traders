@@ -14,6 +14,7 @@ from forward_state import (
     cumulative_metrics,
     load_daily_log,
     load_state,
+    pending_dates,
     save_state,
     write_daily_log,
 )
@@ -57,6 +58,31 @@ def test_daily_log_roundtrip(tmp_path):
     write_daily_log(path, rows)
 
     assert load_daily_log(path) == rows
+
+
+def test_catch_up_advances_each_pending_session_in_order():
+    price_returns, funding = _flat_window(65, start="2026-02-01")
+    price_returns.iloc[-2] = 0.01
+    price_returns.iloc[-1] = -0.02
+    state = {
+        "signed": {"equity": 1.0, "notional": {"A": 0.5, "B": 0.5}, "day_counter": 266, "last_date": "2026-04-04"},
+        "baseline": {"equity": 1.0, "notional": {"A": 0.5, "B": 0.5}, "day_counter": 266, "last_date": "2026-04-04"},
+    }
+
+    pending = pending_dates(state["signed"]["last_date"], price_returns.index)
+    rows = []
+    for today in pending:
+        state, row = advance_one_day(
+            state, COINS, price_returns.loc[:today], funding.loc[:today],
+            lookback=60, rebalance_days=7, fee=0.0, cap=1.0, gross_limit=1.0,
+            mean_shrink=0.5, risk_aversion=1.0, turnover_penalty=0.0,
+            signed_method="equal_weight_long", baseline_method="equal_weight_long",
+        )
+        rows.append(row)
+
+    assert [row["date"] for row in rows] == ["2026-04-05", "2026-04-06"]
+    assert state["signed"]["day_counter"] == 268
+    assert state["signed"]["last_date"] == "2026-04-06"
 
 
 def test_advance_one_day_increments_day_counter_and_grows_notional_on_gain():

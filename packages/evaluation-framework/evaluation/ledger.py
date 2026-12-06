@@ -200,10 +200,10 @@ class TrialLedger:
         return len(self.scope(**scope_kwargs))
 
     def sharpe_variance(self, **scope_kwargs: Any) -> float:
-        rows = [r for r in self.scope(**scope_kwargs) if r.sharpe is not None]
-        if len(rows) < 2:
+        values = [r.sharpe for r in self.scope(**scope_kwargs) if r.sharpe is not None]
+        if len(values) < 2:
             return 0.0
-        return float(np.var([r.sharpe for r in rows], ddof=1))
+        return float(np.var(values, ddof=1))
 
     def to_frame(self, **scope_kwargs: Any) -> pd.DataFrame:
         rows = self.scope(**scope_kwargs)

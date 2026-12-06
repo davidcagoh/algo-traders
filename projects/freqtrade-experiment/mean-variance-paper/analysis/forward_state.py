@@ -22,6 +22,7 @@ modulo, so weekly rebalancing cadence stays correct indefinitely.
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -57,6 +58,11 @@ def load_daily_log(path: Path) -> list[dict]:
 
 def write_daily_log(path: Path, rows: list[dict]) -> None:
     path.write_text("\n".join(json.dumps(row, sort_keys=True) for row in rows) + "\n")
+
+
+def pending_dates(last_date: str, index: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    cutoff = datetime.fromisoformat(last_date).date()
+    return index[index.date > cutoff]
 
 
 def append_daily_log(path: Path, row: dict) -> None:
